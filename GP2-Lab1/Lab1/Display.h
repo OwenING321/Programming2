@@ -13,7 +13,7 @@ public:
 	~Display();
 	void initDisplay();
 	void swapBuffer();
-	void whateverIwant();
+	void clearDisplay();
 
 	SDL_GLContext contextHolder;
 

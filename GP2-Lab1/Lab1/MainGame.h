@@ -1,3 +1,4 @@
+
 #pragma once
 
 #include <SDL\SDL.h>
@@ -5,6 +6,7 @@
 #include "Display.h" 
 #include "Mesh.h"
 #include "Shader.h"
+#include "Texture.h"
 
 enum class GameState{PLAY, EXIT};
 
@@ -27,5 +29,7 @@ private:
 	GameState _gameState;
 	Mesh* mesh;
 	Shader* shader; 
+
+	float counter = 0.0f;
 };
 

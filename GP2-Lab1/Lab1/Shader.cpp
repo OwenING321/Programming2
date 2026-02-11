@@ -2,7 +2,6 @@
 #include <fstream>
 #include "Shader.h"
 
-
 Shader::Shader(const std::string& filename) {
 
 	program = glCreateProgram(); 
@@ -27,7 +26,18 @@ glValidateProgram(program); //check the entire program is valid
 
 CheckShaderError(program, GL_VALIDATE_STATUS, true, "Error: Shader program not valid");
 
+glBindAttribLocation(program, 1, "texCoord");
+
+uniforms[TRANSFORM_U] = glGetUniformLocation(program, "transform");
+
 }
+
+void Shader::Update(const Transform& transform)
+{
+	glm::mat4 model = transform.GetModel();
+	glUniformMatrix4fv(uniforms[TRANSFORM_U], 1, GLU_FALSE, &model[0][0]);
+}
+
 
 Shader::~Shader() {
 
@@ -85,6 +95,10 @@ void Shader::CheckShaderError(GLuint shader, GLuint flag, bool isProgram, const 
 
 		std::cerr << errorMessage << ": '" << error << "'" << std::endl;
 	}
+}
+void Shader::Bind()
+{
+	glUseProgram(program);
 }
 
 GLuint Shader::CreateShader(const std::string& text, unsigned int type)

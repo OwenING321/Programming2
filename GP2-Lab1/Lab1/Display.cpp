@@ -37,7 +37,7 @@ void Display::returnError(std::string errorString)
 
 }
 
-void Display::whateverIwant() {
+void Display::clearDisplay() {
 
 	glClearDepth(1.0);
 	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT); // clear colour and depth buffer - set colour to colour defined in glClearColor
