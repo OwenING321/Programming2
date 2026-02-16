@@ -13,19 +13,17 @@ public:
 	~Display();
 	void initDisplay();
 	void swapBuffer();
-	void clearDisplay();
+	void clearDisplay(float r, float g, float b, float a);
 
-	SDL_GLContext contextHolder;
-
+	float getWidth();
+	float getHeight();
 
 private:
 
 	void returnError(std::string errorString);
 
-	SDL_Window* _window; //holds pointer to out window
-	SDL_GLContext* context;
-	int _screenWidth;
-	int _screenHeight;
-	int keyStroke;
+	SDL_GLContext glContext; //global variable to hold the context
+	SDL_Window* sdlWindow; //holds pointer to out window
+	float screenWidth;
+	float screenHeight;
 };
-

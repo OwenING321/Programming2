@@ -3,17 +3,17 @@
 
 Display::Display()
 {
-	_window = nullptr; //initialise to generate null access violation for debugging. 
-	_screenWidth = 1024;
-	_screenHeight = 768;
+	sdlWindow = nullptr; //initialise to generate null access violation for debugging. 
+	float screenWidth = 1024;
+	float screenHeight = 768;
 
 
 }
 
 Display::~Display()
 {
-	SDL_GL_DeleteContext(contextHolder);
-	SDL_DestroyWindow(_window);
+	SDL_GL_DeleteContext(glContext);
+	SDL_DestroyWindow(sdlWindow);
 	SDL_Quit();
 
 }
@@ -23,12 +23,12 @@ void Display::returnError(std::string errorString)
 	cout << "error" << errorString << std::endl;
 	cerr << "press any key to quit"; 
 	
-	if (context != nullptr) {
-		SDL_GL_DeleteContext(context);
+	if (glContext != nullptr) {
+		SDL_GL_DeleteContext(glContext);
 	}
 
-	if (_window != nullptr) {
-		SDL_DestroyWindow(_window);
+	if (sdlWindow != nullptr) {
+		SDL_DestroyWindow(sdlWindow);
 	}
 	SDL_Quit();
 
@@ -37,9 +37,20 @@ void Display::returnError(std::string errorString)
 
 }
 
-void Display::clearDisplay() {
+float Display::getWidth() {
 
-	glClearDepth(1.0);
+	return this->screenWidth;
+
+}
+
+float Display::getHeight() {
+	return this->screenHeight;
+
+}
+
+void Display::clearDisplay(float r, float g, float b, float a) {
+
+	glClearColor(r, g, b, a);
 	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT); // clear colour and depth buffer - set colour to colour defined in glClearColor
 
 
@@ -47,7 +58,7 @@ void Display::clearDisplay() {
 
 void Display::swapBuffer()
 {
-	(SDL_GL_SwapWindow(_window));
+	(SDL_GL_SwapWindow(sdlWindow));
 }
 
 void Display::initDisplay()
@@ -59,13 +70,15 @@ void Display::initDisplay()
 	SDL_GL_SetAttribute(SDL_GL_BLUE_SIZE, 8);
 	SDL_GL_SetAttribute(SDL_GL_DOUBLEBUFFER, 1); //Set double buffer
 
-	(_window = SDL_CreateWindow("Game Window", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, _screenWidth, _screenHeight, SDL_WINDOW_OPENGL));
+	(sdlWindow = SDL_CreateWindow("Game Window", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, (int)screenWidth, (int)screenHeight, SDL_WINDOW_OPENGL));
+	glEnable(GL_DEPTH_TEST);
+	glEnable(GL_CULL_FACE);
 
-	SDL_GLContext context = SDL_GL_CreateContext(_window);
+	SDL_GLContext context = SDL_GL_CreateContext(sdlWindow);
 
 	GLenum error = glewInit();
 
-	if (_window == nullptr) returnError(string("failed"));
+	if (sdlWindow == nullptr) returnError(string("failed"));
 
 	if (context == nullptr) returnError(string("failed"));
 
