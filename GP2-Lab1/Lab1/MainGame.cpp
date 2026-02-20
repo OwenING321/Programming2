@@ -8,7 +8,11 @@ Transform transform;
 MainGame::MainGame()
 {
 	GameState::PLAY;
-	Mesh newMesh;
+
+	mesh = new Mesh();
+	myCamera = Camera(); 
+	
+	
 	
 
 
@@ -30,10 +34,11 @@ void MainGame::initSystems()
 {
 	_gameDisplay.initDisplay();
 
-	mesh->loadModel(".\\res\\monkey3"); //load model
+	mesh->loadModel("..\\res\\monkey3.obj"); //load model
+
 	myCamera.initCamera(glm::vec3(0, 0, -5), 70.0f, (float)_gameDisplay.getWidth() / _gameDisplay.getHeight(), 0.01f, 1000.0f);
 
-	 
+	
 }
 
 void MainGame::gameLoop()
@@ -69,8 +74,8 @@ void MainGame::drawGame() //FIX THIS SCRIPT
 
 
 	Shader shader(".\\res\\shader"); //new shader
-	Texture texture("G:\\Lab3\\res\\bricks.jpg"); //load texture
-	Texture texture1("G:\\Lab3\\res\\water.jpg"); //load texture
+	Texture texture("..res\\bricks.jpg"); //load texture
+	Texture texture1("..\\res\\Water.jpg"); //load texture
 
 	transform.SetPos(glm::vec3(sinf(counter), 0.0, 0.0));
 	transform.SetRot(glm::vec3(0.0, 0.0, counter * 5));

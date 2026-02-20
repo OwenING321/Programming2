@@ -2,7 +2,7 @@
 #include <glm\glm.hpp>
 #include <GL\glew.h>
 #include <string>
-#include "../../../../../Downloads/obj_loader/obj_loader.h"
+#include "obj_loader.h"
 
 class Vertex
 {
