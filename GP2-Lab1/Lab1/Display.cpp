@@ -4,8 +4,8 @@
 Display::Display()
 {
 	sdlWindow = nullptr; //initialise to generate null access violation for debugging. 
-	float screenWidth = 1024;
-	float screenHeight = 768;
+	 screenWidth = 1024;
+	 screenHeight = 768;
 
 
 }

@@ -32,6 +32,7 @@ private:
 
 	Mesh newMesh;
 	Camera myCamera;
+	
 
 	float counter = 0.0f;
 };

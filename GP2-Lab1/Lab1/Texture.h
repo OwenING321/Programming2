@@ -10,7 +10,6 @@ public:
 	Texture(const std::string& fileName);
 
 	void Bind(unsigned int unit); // bind upto 32 textures
-
 	~Texture();
 
 protected:
