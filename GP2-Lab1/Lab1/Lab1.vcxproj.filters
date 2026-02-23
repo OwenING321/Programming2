@@ -79,5 +79,19 @@
     <None Include="..\res\shader.vert">
       <Filter>Resource Files</Filter>
     </None>
+    <None Include="..\res\fog.vert">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="..\res\toon.vert">
+      <Filter>Resource Files</Filter>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="..\res\fog.frag">
+      <Filter>Resource Files</Filter>
+    </Text>
+    <Text Include="..\res\toon.frag">
+      <Filter>Resource Files</Filter>
+    </Text>
   </ItemGroup>
 </Project>

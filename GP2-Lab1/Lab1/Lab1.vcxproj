@@ -94,8 +94,14 @@
     <ClInclude Include="Transform.h" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="..\res\fog.vert" />
     <None Include="..\res\shader.frag" />
     <None Include="..\res\shader.vert" />
+    <None Include="..\res\toon.vert" />
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="..\res\fog.frag" />
+    <Text Include="..\res\toon.frag" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

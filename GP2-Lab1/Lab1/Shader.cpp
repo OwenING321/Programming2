@@ -6,9 +6,11 @@ Shader::Shader(const std::string& filename) {
 
 	program = glCreateProgram(); 
 
-shaders[0] = CreateShader(LoadShader("..\\res\\shader.vert"), GL_VERTEX_SHADER);
-shaders[1] = CreateShader(LoadShader("..\\res\\shader.frag"), GL_FRAGMENT_SHADER);
+//shaders[0] = CreateShader(LoadShader("..\\res\\shader.vert"), GL_VERTEX_SHADER);
+//shaders[1] = CreateShader(LoadShader("..\\res\\shader.frag"), GL_FRAGMENT_SHADER);
 
+shaders[0] = CreateShader(LoadShader("..\\res\\toon.vert"), GL_VERTEX_SHADER);
+shaders[1] = CreateShader(LoadShader("..\\res\\toon.frag"), GL_FRAGMENT_SHADER);
 
 for (int i = 0; i < NUM_SHADERS; i++) {
 

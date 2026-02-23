@@ -76,6 +76,8 @@ void MainGame::drawGame() //FIX THIS SCRIPT
 
 
 	Shader shader(".\\res\\shader"); //new shader
+	Shader shader2(".\\res\\fog");
+	Shader shader3(".\\res\\toon");
 	Texture texture("..\\res\\bricks.jpg"); //load texture
 	Texture texture1("..\\res\\Water.jpg"); //load texture
 
@@ -85,6 +87,10 @@ void MainGame::drawGame() //FIX THIS SCRIPT
 
 	shader.Bind();
 	shader.Update(transform, myCamera);
+	shader2.Bind();
+	shader2.Update(transform, myCamera);
+	shader3.Bind();
+	shader3.Update(transform, myCamera);
 	texture.Bind(0);
 	mesh->draw();
 	counter = counter + 0.01f;
