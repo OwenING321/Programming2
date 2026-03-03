@@ -18,6 +18,11 @@ MainGame::MainGame()
 
 MainGame::~MainGame()
 {
+	delete shader;
+	delete fogShader;
+	delete toonShader;
+	delete texture;
+	delete mesh;	
 }
 
 void MainGame::run()
@@ -38,6 +43,10 @@ void MainGame::initSystems()
 
 	myCamera.initCamera(glm::vec3(0, 0, -5), 70.0f, (float)_gameDisplay.getWidth() / _gameDisplay.getHeight(), 0.01f, 1000.0f);
 
+	shader = new Shader("..\\res\\shader");
+	fogShader = new Shader("..\\res\\fog");
+	toonShader = new Shader("..\\res\\toon");
+	texture = new Texture("..\\res\\Water.jpg");
 
 	counter = 0.0f;
 	
@@ -47,6 +56,7 @@ void MainGame::gameLoop()
 {
 	while (_gameState != GameState::EXIT) {
 		processInput();
+		Update();
 		drawGame();
 	}
 }
@@ -63,40 +73,30 @@ void MainGame::processInput()
 		
 		_gameState = GameState::EXIT;
 		
-	
-
 	}
-
 }
 
-void MainGame::drawGame() //FIX THIS SCRIPT
+void MainGame::Update()
 {
-	
-	_gameDisplay.clearDisplay(0.0f,0.0f,0.0f,0.0f);
-
-
-	Shader shader(".\\res\\shader"); //new shader
-	Shader shader2(".\\res\\fog");
-	Shader shader3(".\\res\\toon");
-	Texture texture("..\\res\\bricks.jpg"); //load texture
-	Texture texture1("..\\res\\Water.jpg"); //load texture
 
 	transform.SetPos(glm::vec3(sinf(counter), 0.0, 0.0));
 	transform.SetRot(glm::vec3(0.0, 0.0, counter * 5));
 	transform.SetScale(glm::vec3(sinf(counter), sinf(counter), sinf(counter)));
 
-	shader.Bind();
-	shader.Update(transform, myCamera);
-	shader2.Bind();
-	shader2.Update(transform, myCamera);
-	shader3.Bind();
-	shader3.Update(transform, myCamera);
-	texture.Bind(0);
-	mesh->draw();
 	counter = counter + 0.01f;
+}
 
-	glEnableClientState(GL_COLOR_ARRAY);
-	glEnd();
+void MainGame::drawGame() //FIX THIS SCRIPT
+{
+	
+	_gameDisplay.clearDisplay(0.0f, 0.0f, 0.0f, 0.0f);
+
+	toonShader->Bind();
+	toonShader->Update(transform, myCamera);
+
+	texture->Bind(0);
+	mesh->draw();
+	
 
 	_gameDisplay.swapBuffer();
 

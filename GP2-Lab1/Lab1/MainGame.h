@@ -24,11 +24,16 @@ private:
 	void processInput();
 	void gameLoop();
 	void drawGame();
+	void Update();
 
 	Display _gameDisplay;
 	GameState _gameState;
 	Mesh* mesh;
 	Shader* shader; 
+	Shader* fogShader;
+	Shader* toonShader;
+	Texture* texture;
+
 
 	Mesh newMesh;
 	Camera myCamera;
