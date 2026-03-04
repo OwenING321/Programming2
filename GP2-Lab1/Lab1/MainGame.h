@@ -30,6 +30,7 @@ private:
 	GameState _gameState;
 	Mesh* mesh;
 	Shader* shader; 
+	Shader* rimShader;
 	Shader* fogShader;
 	Shader* toonShader;
 	Texture* texture;

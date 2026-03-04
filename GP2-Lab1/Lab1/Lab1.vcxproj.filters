@@ -93,5 +93,11 @@
     <Text Include="..\res\toon.frag">
       <Filter>Resource Files</Filter>
     </Text>
+    <Text Include="..\res\rim.frag">
+      <Filter>Resource Files</Filter>
+    </Text>
+    <Text Include="..\res\rim.vert">
+      <Filter>Resource Files</Filter>
+    </Text>
   </ItemGroup>
 </Project>

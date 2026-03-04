@@ -101,6 +101,8 @@
   </ItemGroup>
   <ItemGroup>
     <Text Include="..\res\fog.frag" />
+    <Text Include="..\res\rim.frag" />
+    <Text Include="..\res\rim.vert" />
     <Text Include="..\res\toon.frag" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

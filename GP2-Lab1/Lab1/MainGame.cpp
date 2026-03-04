@@ -44,6 +44,7 @@ void MainGame::initSystems()
 	myCamera.initCamera(glm::vec3(0, 0, -5), 70.0f, (float)_gameDisplay.getWidth() / _gameDisplay.getHeight(), 0.01f, 1000.0f);
 
 	shader = new Shader("..\\res\\shader");
+	rimShader = new Shader("..\\res\\rim");
 	fogShader = new Shader("..\\res\\fog");
 	toonShader = new Shader("..\\res\\toon");
 	texture = new Texture("..\\res\\Water.jpg");
@@ -91,8 +92,8 @@ void MainGame::drawGame() //FIX THIS SCRIPT
 	
 	_gameDisplay.clearDisplay(0.0f, 0.0f, 0.0f, 0.0f);
 
-	toonShader->Bind();
-	toonShader->Update(transform, myCamera);
+	rimShader->Bind();
+	rimShader->Update(transform, myCamera);
 
 	texture->Bind(0);
 	mesh->draw();

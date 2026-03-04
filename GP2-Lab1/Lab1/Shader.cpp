@@ -35,8 +35,19 @@ uniforms[TRANSFORM_U] = glGetUniformLocation(program, "transform");
 
 void Shader::Update(const Transform& transform, const Camera& camera)
 {
-	glm::mat4 mvp = camera.GetViewProjection() * transform.GetModel();
-	glUniformMatrix4fv(uniforms[TRANSFORM_U], 1, GLU_FALSE, &mvp[0][0]);
+	glm::mat4 model = transform.GetModel();
+	glm::mat4 mvp = camera.GetViewProjection() * model;
+
+	glUniformMatrix4fv(glGetUniformLocation(program, "model"), 1, GL_FALSE, &model[0][0]);
+	glUniformMatrix4fv(glGetUniformLocation(program, "transform"), 1, GL_FALSE, &mvp[0][0]);
+
+	glm::vec3 cam = camera.getPos();
+	glUniform3f(glGetUniformLocation(program, "camPos"), cam.x, cam.y, cam.z);
+
+	float rim = 3.0f; //Intensity of the rim effect, can be changed to increase/decrease intensity
+	GLuint rimLoc = glGetUniformLocation(program, "rimIntensity");
+	glUniform1f(rimLoc, rim);
+
 }
 
 
