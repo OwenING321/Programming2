@@ -100,6 +100,8 @@
     <None Include="..\res\toon.vert" />
   </ItemGroup>
   <ItemGroup>
+    <Text Include="..\res\bump.frag" />
+    <Text Include="..\res\bump.vert" />
     <Text Include="..\res\fog.frag" />
     <Text Include="..\res\rim.frag" />
     <Text Include="..\res\rim.vert" />

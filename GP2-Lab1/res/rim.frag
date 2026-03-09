@@ -1,7 +1,7 @@
 #version 330
 
 
-uniform sampler2D diffuse; 
+uniform sampler2D diffuse; // a sampler tells the shader what kind of texture it will read from (1d,2d,3d, cube map) and How to interpret the data
 
 in vec3 fragPos;
 in vec3 fragNormal;

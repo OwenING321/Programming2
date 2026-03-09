@@ -99,5 +99,11 @@
     <Text Include="..\res\rim.vert">
       <Filter>Resource Files</Filter>
     </Text>
+    <Text Include="..\res\bump.frag">
+      <Filter>Resource Files</Filter>
+    </Text>
+    <Text Include="..\res\bump.vert">
+      <Filter>Resource Files</Filter>
+    </Text>
   </ItemGroup>
 </Project>
