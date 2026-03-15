@@ -7,6 +7,7 @@ Shader::Shader(const std::string& filename) {
 	program = glCreateProgram(); 
 
 
+	
 
 shaders[0] = CreateShader(LoadShader(filename + ".vert"), GL_VERTEX_SHADER);
 shaders[1] = CreateShader(LoadShader(filename + ".frag"), GL_FRAGMENT_SHADER);
@@ -47,6 +48,8 @@ void Shader::Update(const Transform& transform, const Camera& camera)
 	float rim = 3.0f; //Intensity of the rim effect, can be changed to increase/decrease intensity
 	GLuint rimLoc = glGetUniformLocation(program, "rimIntensity");
 	glUniform1f(rimLoc, rim);
+
+
 
 }
 

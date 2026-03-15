@@ -13,6 +13,8 @@ public:
 	void Bind(); //Set gpu to use our shaders
 	void Update(const Transform& transform, const Camera& camera);
 
+	GLuint getID() const { return program; }
+
 	std::string Shader::LoadShader(const std::string& fileName);
 
 	void Shader::CheckShaderError(GLuint shader, GLuint flag, bool isProgram, const std::string& errorMessage);
@@ -34,6 +36,7 @@ private:
 		NUM_UNIFORMS
 
 	};
+
 
 	GLuint program; // Track the shader program
 	GLuint shaders[NUM_SHADERS]; //array of shaders

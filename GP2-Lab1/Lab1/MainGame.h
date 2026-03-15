@@ -16,6 +16,7 @@ public:
 	MainGame();
 	~MainGame();
 
+	void MonkeyMovement();
 	void run();
 
 private:
@@ -25,16 +26,22 @@ private:
 	void gameLoop();
 	void drawGame();
 	void Update();
+	void linkBumpMapping();
 
 	Display _gameDisplay;
 	GameState _gameState;
 	Mesh* mesh;
+	Mesh* bumpMesh;
 	Shader* shader; 
 	Shader* rimShader;
 	Shader* fogShader;
 	Shader* toonShader;
+	Shader* bumpShader;
 	Texture* texture;
+	Texture* bumpTexture;
+	Texture* bumpMapping;
 
+	Mesh* quadMesh;
 
 	Mesh newMesh;
 	Camera myCamera;
