@@ -105,5 +105,11 @@
     <Text Include="..\res\bump.vert">
       <Filter>Resource Files</Filter>
     </Text>
+    <Text Include="..\res\ads.frag">
+      <Filter>Resource Files</Filter>
+    </Text>
+    <Text Include="..\res\ads.vert">
+      <Filter>Resource Files</Filter>
+    </Text>
   </ItemGroup>
 </Project>

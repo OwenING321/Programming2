@@ -18,11 +18,7 @@ MainGame::MainGame()
 
 MainGame::~MainGame()
 {
-	delete shader;
-	delete fogShader;
-	delete toonShader;
-	delete texture;
-	delete mesh;	
+		
 }
 
 void MainGame::run()
@@ -39,19 +35,21 @@ void MainGame::initSystems()
 
 	mesh->loadModel("..\\res\\monkey3.obj"); //load model
 	
+	//shader = new Shader("..\\res\\shader");
+//rimShader = new Shader("..\\res\\rim");
+//fogShader = new Shader("..\\res\\fog");
+//toonShader = new Shader("..\\res\\toon");
+//bumpShader = new Shader("..\\res\\bump");
+//texture = new Texture("..\\res\\Water.jpg");
+//adsShader = new Shader("..\\res\\ads");
+//bumpMapping = new Texture("..\\res\\n.jpg");
+//bumpTexture = new Texture("..\\res\\rock.jpg");
 
+	adsShader->init("..\\res\\ads.vert", "..\\res\\ads.frag");
 
 	myCamera.initCamera(glm::vec3(0, 0, -5), 70.0f, (float)_gameDisplay.getWidth() / _gameDisplay.getHeight(), 0.01f, 1000.0f);
 
-	shader = new Shader("..\\res\\shader");
-	rimShader = new Shader("..\\res\\rim");
-	fogShader = new Shader("..\\res\\fog");
-	toonShader = new Shader("..\\res\\toon");
-	bumpShader = new Shader("..\\res\\bump");
-	texture = new Texture("..\\res\\Water.jpg");
 
-	bumpMapping = new Texture("..\\res\\n.jpg");
-	bumpTexture = new Texture("..\\res\\rock.jpg");
 
 	counter = 0.0f;
 
@@ -114,8 +112,8 @@ void MainGame::Update()
 
 void MainGame::linkBumpMapping()
 {
-	GLuint diffuseLoc = glGetUniformLocation(bumpShader->getID(), "diffuse");
-	GLuint normalLoc = glGetUniformLocation(bumpShader->getID(), "diffuse2");
+	GLuint diffuseLoc = glGetUniformLocation(bumpShader->ID(), "diffuse");
+	GLuint normalLoc = glGetUniformLocation(bumpShader->ID(), "diffuse2");
 
 
 	//set textures
@@ -130,6 +128,16 @@ void MainGame::linkBumpMapping()
 
 }
 
+void MainGame::linkADS() {
+	
+	glm::vec3 lightPos(1.0f, 1.0f, 1.0f);
+	glm::mat4 model;
+
+	adsShader->setVec3("lightPos", lightPos);
+	adsShader->setMat4("model", model);
+
+}
+
 void MainGame::drawGame() //FIX THIS SCRIPT
 {
 	
@@ -138,9 +146,10 @@ void MainGame::drawGame() //FIX THIS SCRIPT
 	glDrawArrays(GL_TRIANGLES, 0, 6);
 
 
-	bumpShader->Bind();
-	bumpShader->Update(transform, myCamera);
-	linkBumpMapping();
+	adsShader->Bind();
+	adsShader->Update(transform, myCamera);
+	//linkBumpMapping();
+	linkADS();
 	/*texture->Bind(0);*/
 	//mesh->draw();
 

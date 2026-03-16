@@ -27,6 +27,7 @@ private:
 	void drawGame();
 	void Update();
 	void linkBumpMapping();
+	void linkADS();
 
 	Display _gameDisplay;
 	GameState _gameState;
@@ -37,6 +38,8 @@ private:
 	Shader* fogShader;
 	Shader* toonShader;
 	Shader* bumpShader;
+	Shader* adsShader;
+
 	Texture* texture;
 	Texture* bumpTexture;
 	Texture* bumpMapping;
@@ -49,4 +52,4 @@ private:
 
 	float counter = 0.0f;
 };
-
+ 
