@@ -1,8 +1,7 @@
 #include "Shader.h"
 
-Shader::Shader()
-{
-}
+Shader::Shader() {}
+
 
 void Shader::init(const std::string& vertFile, const std::string& fragFile)
 {
@@ -113,6 +112,8 @@ std::string Shader::LoadShader(const std::string& fileName)
 		{
 			getline(file, line);
 			output.append(line + "\n");
+			std::cout << "Loading shader: " << fileName << std::endl;
+
 		}
 	}
 	else

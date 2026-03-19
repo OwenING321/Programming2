@@ -20,7 +20,7 @@ public:
 	void Shader::CheckShaderError(GLuint shader, GLuint flag, bool isProgram, const std::string& errorMessage);
 	GLuint Shader::CreateShader(const std::string& text, unsigned int type);
 
-	GLuint ID() { return shaderID; }
+	GLuint ID() const { return shaderID; }
 
 	~Shader();
 
@@ -86,7 +86,7 @@ public:
 		if ((glGetUniformLocation(shaderID, name.c_str()) == -1))
 		{
 			std::cerr << "Unable to load shader: " << name.c_str() << std::endl;
-			__debugbreak();
+		__debugbreak();
 		}
 	}
 	void setVec3(const std::string& name, float x, float y, float z) const
@@ -150,7 +150,7 @@ public:
 		if ((glGetUniformLocation(shaderID, name.c_str()) == -1))
 		{
 			std::cerr << "Unable to load shader: " << name.c_str() << std::endl;
-			__debugbreak();
+		//	__debugbreak();
 		}
 	}
 

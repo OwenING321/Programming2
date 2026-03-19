@@ -33,8 +33,10 @@ void MainGame::initSystems()
 	_gameDisplay.initDisplay();
 	std::cout << "Width: " << _gameDisplay.getWidth() << " Height: " << _gameDisplay.getHeight() << std::endl;
 
+	mesh = new Mesh();
 	mesh->loadModel("..\\res\\monkey3.obj"); //load model
-	
+	texture = new Texture("..\\res\\bricks.jpg"); //load texture
+
 	//shader = new Shader("..\\res\\shader");
 //rimShader = new Shader("..\\res\\rim");
 //fogShader = new Shader("..\\res\\fog");
@@ -45,6 +47,7 @@ void MainGame::initSystems()
 //bumpMapping = new Texture("..\\res\\n.jpg");
 //bumpTexture = new Texture("..\\res\\rock.jpg");
 
+	adsShader = new Shader();
 	adsShader->init("..\\res\\ads.vert", "..\\res\\ads.frag");
 
 	myCamera.initCamera(glm::vec3(0, 0, -5), 70.0f, (float)_gameDisplay.getWidth() / _gameDisplay.getHeight(), 0.01f, 1000.0f);
@@ -97,8 +100,8 @@ void MainGame::processInput()
 void MainGame::MonkeyMovement() {
 
 
-	//transform.SetPos(glm::vec3(sinf(counter), 0.0, 0.0));
-	//transform.SetRot(glm::vec3(0.0, 0.0, counter * 5));
+	transform.SetPos(glm::vec3(0.0, sinf(counter), 0.0));
+	transform.SetRot(glm::vec3(0, (counter * 5), 0.0));
 	//transform.SetScale(glm::vec3(sinf(counter), sinf(counter), sinf(counter)));
 
 }
@@ -130,12 +133,16 @@ void MainGame::linkBumpMapping()
 
 void MainGame::linkADS() {
 	
-	glm::vec3 lightPos(1.0f, 1.0f, 1.0f);
-	glm::mat4 model;
+	glm::vec3 lightPos(20.0f, 20.0f, 20.0f);
+	glm::vec3 lightColor(1.0f, 1.0f, 1.0f);
+	glm::vec3 objectColour(1.0f, 0.5f, 0.31f);
+
+	glm::mat4 model = transform.GetModel();
 
 	adsShader->setVec3("lightPos", lightPos);
 	adsShader->setMat4("model", model);
-
+	adsShader->setVec3("lightColour", lightColor);
+	adsShader->setVec3("objectColour", objectColour);
 }
 
 void MainGame::drawGame() //FIX THIS SCRIPT
@@ -150,10 +157,10 @@ void MainGame::drawGame() //FIX THIS SCRIPT
 	adsShader->Update(transform, myCamera);
 	//linkBumpMapping();
 	linkADS();
-	/*texture->Bind(0);*/
-	//mesh->draw();
-
-	quadMesh->draw();
+	texture->Bind(0);
+	mesh->draw();
+	//texture->Bind(0);
+	//quadMesh->draw();
 	
 
 	_gameDisplay.swapBuffer();

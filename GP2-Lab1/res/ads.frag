@@ -12,13 +12,19 @@ out vec4 FragColour;
 
 void main(){
 
-uniform vec3 ambientStrength = vec3(0.1, 0.1, 0.1);
+ float ambientStrength = 1;
 
-vec3 ambientLight = ambientStrength * lightColour;
+ vec3 ambient = ambientStrength * lightColour;
 
-float diffuselighting = max(0.0, dot(FragNormal, lightPos));
+ vec3 normal = normalize(FragNormal);
 
-vec3 result = diffuselighting * ambientLight * objectColour;
+vec3 lightDir = normalize(lightPos - FragPos);
+
+float diffuselighting = max(dot(normal, lightDir), 0.0);
+
+vec3 diff = diffuselighting * lightColour;
+
+vec3 result = (diff * ambient) * objectColour;
 
 FragColour = vec4(result, 1.0);
 
