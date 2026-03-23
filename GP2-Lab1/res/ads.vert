@@ -15,7 +15,7 @@ void main(){
 
 FragPos = vec3(model * vec4(VertexPosition, 1.0));
 
-FragNormal = mat3(transpose(inverse(model))) * VertexNormal;
+FragNormal = normalize(mat3(transpose(inverse(model))) * VertexNormal);
 
 gl_Position = transform * vec4(VertexPosition, 1.0);
 

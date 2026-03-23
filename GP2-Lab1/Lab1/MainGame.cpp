@@ -34,18 +34,22 @@ void MainGame::initSystems()
 	std::cout << "Width: " << _gameDisplay.getWidth() << " Height: " << _gameDisplay.getHeight() << std::endl;
 
 	mesh = new Mesh();
-	mesh->loadModel("..\\res\\monkey3.obj"); //load model
+	mesh->loadModel("..\\res\\golf_ball.obj"); //load model
 	texture = new Texture("..\\res\\bricks.jpg"); //load texture
 
 	//shader = new Shader("..\\res\\shader");
 //rimShader = new Shader("..\\res\\rim");
 //fogShader = new Shader("..\\res\\fog");
 //toonShader = new Shader("..\\res\\toon");
-//bumpShader = new Shader("..\\res\\bump");
+
 //texture = new Texture("..\\res\\Water.jpg");
 //adsShader = new Shader("..\\res\\ads");
-//bumpMapping = new Texture("..\\res\\n.jpg");
-//bumpTexture = new Texture("..\\res\\rock.jpg");
+bumpMapping = new Texture("..\\res\\n.jpg");
+bumpTexture = new Texture("..\\res\\rock.jpg");
+
+
+bumpShader = new Shader();
+bumpShader->init("..\\res\\bump.vert", "..\\res\\bump.frag");
 
 	adsShader = new Shader();
 	adsShader->init("..\\res\\ads.vert", "..\\res\\ads.frag");
@@ -78,6 +82,7 @@ void MainGame::gameLoop()
 	while (_gameState != GameState::EXIT) {
 		processInput();
 		Update();
+	
 		drawGame();
 	}
 }
@@ -102,7 +107,7 @@ void MainGame::MonkeyMovement() {
 
 	transform.SetPos(glm::vec3(0.0, sinf(counter), 0.0));
 	transform.SetRot(glm::vec3(0, (counter * 5), 0.0));
-	//transform.SetScale(glm::vec3(sinf(counter), sinf(counter), sinf(counter)));
+	transform.SetScale(glm::vec3(0.1, 0.1, 0.1));
 
 }
 void MainGame::Update()
@@ -149,6 +154,7 @@ void MainGame::drawGame() //FIX THIS SCRIPT
 {
 	
 	_gameDisplay.clearDisplay(0.0f, 0.0f, 0.0f, 0.0f);
+
 
 	glDrawArrays(GL_TRIANGLES, 0, 6);
 
