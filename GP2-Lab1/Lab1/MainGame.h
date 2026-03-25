@@ -28,6 +28,7 @@ private:
 	void Update();
 	void linkBumpMapping();
 	void linkADS();
+	void KeyInput();
 
 	Display _gameDisplay;
 	GameState _gameState;

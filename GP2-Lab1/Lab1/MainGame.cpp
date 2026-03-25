@@ -4,6 +4,8 @@
 
 unsigned int indices[] = { 0, 1, 2 };
 Transform transform;
+std::vector<Shader*> shaders;
+int currentShader = 0;
 
 MainGame::MainGame()
 {
@@ -12,7 +14,7 @@ MainGame::MainGame()
 
 	mesh = new Mesh();
 	myCamera = Camera(); 
-	
+	shader = new Shader();
 
 }
 
@@ -34,25 +36,48 @@ void MainGame::initSystems()
 	std::cout << "Width: " << _gameDisplay.getWidth() << " Height: " << _gameDisplay.getHeight() << std::endl;
 
 	mesh = new Mesh();
-	mesh->loadModel("..\\res\\golf_ball.obj"); //load model
+	mesh->loadModel("..\\res\\monkey3.obj"); //load model
 	texture = new Texture("..\\res\\bricks.jpg"); //load texture
 
-	//shader = new Shader("..\\res\\shader");
-//rimShader = new Shader("..\\res\\rim");
-//fogShader = new Shader("..\\res\\fog");
-//toonShader = new Shader("..\\res\\toon");
+	
+
 
 //texture = new Texture("..\\res\\Water.jpg");
 //adsShader = new Shader("..\\res\\ads");
-bumpMapping = new Texture("..\\res\\n.jpg");
-bumpTexture = new Texture("..\\res\\rock.jpg");
 
 
-bumpShader = new Shader();
-bumpShader->init("..\\res\\bump.vert", "..\\res\\bump.frag");
+	bumpMapping = new Texture("..\\res\\n.jpg");
+	bumpTexture = new Texture("..\\res\\rock.jpg");
+
+
+	fogShader = new Shader();
+	fogShader->init("..\\res\\fog.vert", "..\\res\\fog.frag"); //Fog Shader
+
+	toonShader = new Shader();
+	toonShader->init("..\\res\\toon.vert", "..\\res\\toon.frag"); //Toon Shader
+
+
+	rimShader = new Shader();
+	rimShader->init("..\\res\\rim.vert", "..\\res\\rim.frag"); //Rim Shader
+
+	shader = new Shader();
+	shader->init("..\\res\\shader.vert", "..\\res\\shader.frag"); //Basic Shader
+
+	bumpShader = new Shader();
+	bumpShader->init("..\\res\\bump.vert", "..\\res\\bump.frag"); //Bump Shader
+
+
 
 	adsShader = new Shader();
-	adsShader->init("..\\res\\ads.vert", "..\\res\\ads.frag");
+	adsShader->init("..\\res\\ads.vert", "..\\res\\ads.frag"); //ads Shader
+
+
+
+	shaders.push_back(adsShader);
+	shaders.push_back(rimShader);
+	shaders.push_back(fogShader);	
+	shaders.push_back(toonShader);
+	shaders.push_back(bumpShader);
 
 	myCamera.initCamera(glm::vec3(0, 0, -5), 70.0f, (float)_gameDisplay.getWidth() / _gameDisplay.getHeight(), 0.01f, 1000.0f);
 
@@ -107,13 +132,31 @@ void MainGame::MonkeyMovement() {
 
 	transform.SetPos(glm::vec3(0.0, sinf(counter), 0.0));
 	transform.SetRot(glm::vec3(0, (counter * 5), 0.0));
-	transform.SetScale(glm::vec3(0.1, 0.1, 0.1));
+	transform.SetScale(glm::vec3(1, 1, 1));
+
+}
+
+void MainGame::KeyInput() {
+
+	const Uint8* state = SDL_GetKeyboardState(NULL);
+	bool spaceDown = state[SDL_SCANCODE_SPACE];
+
+	if (spaceDown)
+	{
+		currentShader++;
+			if (currentShader >= shaders.size())
+			{
+				currentShader = 0;
+			}
+	}
 
 }
 void MainGame::Update()
 {
 
 	MonkeyMovement();
+
+	KeyInput();
 
 	counter = counter + 0.01f;
 }
@@ -156,18 +199,19 @@ void MainGame::drawGame() //FIX THIS SCRIPT
 	_gameDisplay.clearDisplay(0.0f, 0.0f, 0.0f, 0.0f);
 
 
-	glDrawArrays(GL_TRIANGLES, 0, 6);
+	//glDrawArrays(GL_TRIANGLES, 0, 6);
 
 
-	adsShader->Bind();
-	adsShader->Update(transform, myCamera);
+	shaders[currentShader]->Bind();
+	shaders[currentShader]->Update(transform, myCamera);
+
 	//linkBumpMapping();
 	linkADS();
 	texture->Bind(0);
 	mesh->draw();
 	//texture->Bind(0);
 	//quadMesh->draw();
-	
+
 
 	_gameDisplay.swapBuffer();
 
