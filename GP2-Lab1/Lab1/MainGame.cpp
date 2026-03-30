@@ -12,7 +12,7 @@ MainGame::MainGame()
 
 	GameState::PLAY;
 
-	mesh = new Mesh();
+	
 	myCamera = Camera(); 
 	shader = new Shader();
 
@@ -35,8 +35,13 @@ void MainGame::initSystems()
 	_gameDisplay.initDisplay();
 	std::cout << "Width: " << _gameDisplay.getWidth() << " Height: " << _gameDisplay.getHeight() << std::endl;
 
-	mesh = new Mesh();
-	mesh->loadModel("..\\res\\monkey3.obj"); //load model
+
+
+	
+
+
+
+
 	texture = new Texture("..\\res\\bricks.jpg"); //load texture
 
 	
@@ -71,7 +76,14 @@ void MainGame::initSystems()
 	adsShader = new Shader();
 	adsShader->init("..\\res\\ads.vert", "..\\res\\ads.frag"); //ads Shader
 
+	adsBallShader = new Shader();
+	adsBallShader->init("..\\res\\adsBall.vert", "..\\res\\adsBall.frag"); //load shader
 
+	adsGroundShader = new Shader();
+	adsGroundShader->init("..\\res\\adsGround.vert", "..\\res\\adsGround.frag");
+
+
+	
 
 	shaders.push_back(adsShader);
 	shaders.push_back(rimShader);
@@ -79,13 +91,6 @@ void MainGame::initSystems()
 	shaders.push_back(toonShader);
 	shaders.push_back(bumpShader);
 
-	myCamera.initCamera(glm::vec3(0, 0, -5), 70.0f, (float)_gameDisplay.getWidth() / _gameDisplay.getHeight(), 0.01f, 1000.0f);
-
-
-
-	counter = 0.0f;
-
-	
 	Vertex vertices[] = {
 	Vertex(glm::vec3(-1.0,  1.0, 0), glm::vec2(0.0, 1.0)),
 	Vertex(glm::vec3(1.0,  1.0, 0), glm::vec2(1.0, 1.0)),
@@ -99,6 +104,30 @@ void MainGame::initSystems()
 
 	quadMesh = new Mesh();
 	quadMesh->init(vertices, 6, indices, 6);
+
+	ground.mesh = new Mesh();
+	ground.mesh->loadModel("..\\res\\ground.obj"); //load model
+	ground.shader = bumpShader; //load shader
+	ground.normalMap = bumpMapping; //GET GRASS TEXTURE
+	ground.diffuse = bumpTexture; //GET GRASS BUMP MAPPING
+
+	ball.mesh = new Mesh();
+	ball.mesh->loadModel("..\\res\\golf_ball.obj"); //load model
+	ball.shader = adsShader;
+	ball.texture = texture; //GET BALL TEXTURE
+	
+
+
+
+
+	myCamera.initCamera(glm::vec3(0, 0, -5), 70.0f, (float)_gameDisplay.getWidth() / _gameDisplay.getHeight(), 0.01f, 1000.0f);
+
+
+
+	counter = 0.0f;
+
+	
+	
 
 }
 
@@ -127,14 +156,33 @@ void MainGame::processInput()
 	}
 }
 
-void MainGame::MonkeyMovement() {
+void MainGame::objTransform() {
 
 
-	transform.SetPos(glm::vec3(0.0, sinf(counter), 0.0));
-	transform.SetRot(glm::vec3(0, (counter * 5), 0.0));
-	transform.SetScale(glm::vec3(1, 1, 1));
+	//Set ground transform
 
+	ground.transform.SetPos(glm::vec3(0, 0, 0));
+	ground.transform.SetRot(glm::vec3(180, 0, 180));
+	ground.transform.SetScale(glm::vec3(0.01, 0.01, 0.01));
+
+	//Set club transform
+
+
+
+
+	//Set ball transform
+
+	ball.transform.SetPos(glm::vec3(0.0, sinf(counter), 0.0));
+	ball.transform.SetRot(glm::vec3(0, (counter * 5), 0.0));
+	ball.transform.SetScale(glm::vec3(0.1, 0.1, 0.1));
 }
+
+
+
+
+
+
+
 
 void MainGame::KeyInput() {
 
@@ -154,14 +202,14 @@ void MainGame::KeyInput() {
 void MainGame::Update()
 {
 
-	MonkeyMovement();
+	objTransform();
 
 	KeyInput();
 
 	counter = counter + 0.01f;
 }
 
-void MainGame::linkBumpMapping()
+void MainGame::linkBumpMapping(const GameObject& obj)
 {
 	GLuint diffuseLoc = glGetUniformLocation(bumpShader->ID(), "diffuse");
 	GLuint normalLoc = glGetUniformLocation(bumpShader->ID(), "diffuse2");
@@ -169,52 +217,83 @@ void MainGame::linkBumpMapping()
 
 	//set textures
 	glActiveTexture(GL_TEXTURE0);
-	bumpTexture->Bind(0);
+	obj.diffuse->Bind(0);
 	glUniform1i(diffuseLoc, 0);   // tell GLSL that "diffuse" = texture unit 0
 
 
 	glActiveTexture(GL_TEXTURE1);
-	bumpMapping->Bind(1);
+	obj.normalMap->Bind(1);
 	glUniform1i(normalLoc, 1);    // tell GLSL that "diffuse2" = texture unit 1
 
 }
 
-void MainGame::linkADS() {
+void MainGame::linkADS(const GameObject& obj) {
 	
 	glm::vec3 lightPos(20.0f, 20.0f, 20.0f);
 	glm::vec3 lightColor(1.0f, 1.0f, 1.0f);
 	glm::vec3 objectColour(1.0f, 0.5f, 0.31f);
 
-	glm::mat4 model = transform.GetModel();
+	
 
-	adsShader->setVec3("lightPos", lightPos);
-	adsShader->setMat4("model", model);
-	adsShader->setVec3("lightColour", lightColor);
-	adsShader->setVec3("objectColour", objectColour);
+	obj.shader->setVec3("lightPos", lightPos);
+	obj.shader->setVec3("lightColour", lightColor);
+	obj.shader->setVec3("objectColour", objectColour);
+
+	obj.shader->setMat4("model", obj.transform.GetModel());
 }
 
 void MainGame::drawGame() //FIX THIS SCRIPT
 {
 	
-	_gameDisplay.clearDisplay(0.0f, 0.0f, 0.0f, 0.0f);
+	_gameDisplay.clearDisplay(0.2f, 0.4f, 0.9f, 1.0f);
 
 
 	//glDrawArrays(GL_TRIANGLES, 0, 6);
-
-
-	shaders[currentShader]->Bind();
-	shaders[currentShader]->Update(transform, myCamera);
+	DrawObjects(ground);
+	DrawObjects(ball);
+	
+	
+										//	shaders[currentShader]->Bind();               //saving for later
+										//	shaders[currentShader]->Update(transform, myCamera); //saving for later (Maybe golf club shader switch)
 
 	//linkBumpMapping();
-	linkADS();
-	texture->Bind(0);
-	mesh->draw();
+	
+	
+
 	//texture->Bind(0);
 	//quadMesh->draw();
 
 
 	_gameDisplay.swapBuffer();
 
+}
+
+void MainGame::DrawObjects(const GameObject& obj) {
+
+
+	obj.shader->Bind();
+	obj.shader->Update(obj.transform, myCamera);
+	
+	if (obj.shader == adsShader) {
+		linkADS(obj);
+	}
+
+	if (obj.shader == bumpShader) {
+		linkBumpMapping(obj);
+
+	}
+
+	if (obj.diffuse) {
+		obj.diffuse->Bind(0);
+	}
+
+	if (obj.texture) { 
+		obj.texture->Bind(0);
+	}
+
+	obj.mesh->draw();
+
+	
 }
 
 

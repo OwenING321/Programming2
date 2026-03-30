@@ -17,9 +17,12 @@ void main(){
 fragColour = texture(diffuse, TextCoordsO); 
 
 
-vec3 normal = texture2D(diffuse2, TextCoordsO).rbg;
+vec3 normal = texture(diffuse2, TextCoordsO).rbg;
 
-vec3 colour = texture2D(diffuse, TextCoordsO).rbg;
+vec3 base = texture(diffuse, TextCoordsO).rbg;
+
+vec3 colour = base* vec3(0.2, 1, 0.2);
+
 vec3 ambient = 0.8 * colour;
 
 vec3 lightDir = vec3(0.5,0.5,1);

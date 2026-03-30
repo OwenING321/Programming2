@@ -7,6 +7,7 @@
 #include "Texture.h"
 #include "transform.h"
 #include "Camera.h"
+#include "GameObject.h"
 
 enum class GameState{PLAY, EXIT};
 
@@ -16,7 +17,11 @@ public:
 	MainGame();
 	~MainGame();
 
-	void MonkeyMovement();
+	void objTransform();
+	void groundTransform();
+	void ballTransform();
+	void clubTransform();
+
 	void run();
 
 private:
@@ -25,14 +30,31 @@ private:
 	void processInput();
 	void gameLoop();
 	void drawGame();
+	void DrawObjects(const GameObject& obj);
 	void Update();
-	void linkBumpMapping();
-	void linkADS();
+	void linkBumpMapping(const GameObject& obj);
+	void linkADS(const GameObject& obj);
 	void KeyInput();
 
 	Display _gameDisplay;
 	GameState _gameState;
-	Mesh* mesh;
+	Mesh* monkeyMesh;
+
+
+	GameObject ground;
+	GameObject ball;
+	GameObject club;
+
+
+	Mesh* groundMesh;
+	Texture* groundTexture;
+	Mesh* ballMesh;
+	Texture* ballTexture;
+	Mesh clubMesh;
+	Texture* clubTexture;
+
+
+
 	Mesh* bumpMesh;
 	Shader* shader; 
 	Shader* rimShader;
@@ -40,6 +62,8 @@ private:
 	Shader* toonShader;
 	Shader* bumpShader;
 	Shader* adsShader;
+	Shader* adsGroundShader;
+	Shader* adsBallShader;
 
 	Texture* texture;
 	Texture* bumpTexture;
