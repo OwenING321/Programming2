@@ -11,7 +11,7 @@ public:
 	{
 		this->pos = pos;
 		this->texCoord = texCoord;
-		this->normal = normal;
+		this->normal = glm::vec3(0,0,0);
 	}
 
 	glm::vec3* GetPos() { return &pos; }
@@ -34,8 +34,8 @@ public:
 		this->pos = pos;
 	}
 
-	glm::vec3 GetPos() { return pos; }
-	float GetRadius() { return radius; }
+	glm::vec3 const GetPos() { return pos; }
+	float const GetRadius() { return radius; }
 
 	void SetPos(glm::vec3 pos)
 	{
@@ -84,5 +84,5 @@ private:
 	Sphere meshSphere;
 	GLuint vertexArrayObject;
 	GLuint vertexArrayBuffers[NUM_BUFFERS]; // create our array of buffers
-	unsigned int drawCount; //how much of the vertexArrayObject do we want to draw
+	unsigned int drawCount = 0; //how much of the vertexArrayObject do we want to draw
 };

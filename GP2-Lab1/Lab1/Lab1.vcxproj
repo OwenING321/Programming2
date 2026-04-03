@@ -97,6 +97,8 @@
   <ItemGroup>
     <None Include="..\res\adsBall.frag" />
     <None Include="..\res\adsBall.vert" />
+    <None Include="..\res\adsClub.frag" />
+    <None Include="..\res\adsClub.vert" />
     <None Include="..\res\adsGround.frag" />
     <None Include="..\res\adsGround.vert" />
     <None Include="..\res\fog.vert" />
@@ -113,6 +115,11 @@
     <Text Include="..\res\rim.frag" />
     <Text Include="..\res\rim.vert" />
     <Text Include="..\res\toon.frag" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="..\res\golf_diffuse.jpg" />
+    <Image Include="..\res\golf_Texture.jpg" />
+    <Image Include="..\res\Grass.jpg" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

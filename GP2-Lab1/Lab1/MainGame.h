@@ -18,9 +18,7 @@ public:
 	~MainGame();
 
 	void objTransform();
-	void groundTransform();
-	void ballTransform();
-	void clubTransform();
+
 
 	void run();
 
@@ -28,6 +26,8 @@ private:
 
 	void initSystems();
 	void processInput();
+	void initShaders();
+	void initTextures();
 	void gameLoop();
 	void drawGame();
 	void DrawObjects(const GameObject& obj);
@@ -52,6 +52,7 @@ private:
 	Texture* ballTexture;
 	Mesh clubMesh;
 	Texture* clubTexture;
+	Texture* clubDiffuse;
 
 
 
@@ -64,6 +65,7 @@ private:
 	Shader* adsShader;
 	Shader* adsGroundShader;
 	Shader* adsBallShader;
+	Shader* adsIronShader;
 
 	Texture* texture;
 	Texture* bumpTexture;

@@ -35,61 +35,13 @@ void MainGame::initSystems()
 	_gameDisplay.initDisplay();
 	std::cout << "Width: " << _gameDisplay.getWidth() << " Height: " << _gameDisplay.getHeight() << std::endl;
 
+	glEnable(GL_CULL_FACE);
+	glCullFace(GL_BACK);
+	glFrontFace(GL_CCW); 
 
-
+	initTextures();
+	initShaders();
 	
-
-
-
-
-	texture = new Texture("..\\res\\bricks.jpg"); //load texture
-
-	
-
-
-//texture = new Texture("..\\res\\Water.jpg");
-//adsShader = new Shader("..\\res\\ads");
-
-
-	bumpMapping = new Texture("..\\res\\n.jpg");
-	bumpTexture = new Texture("..\\res\\rock.jpg");
-
-
-	fogShader = new Shader();
-	fogShader->init("..\\res\\fog.vert", "..\\res\\fog.frag"); //Fog Shader
-
-	toonShader = new Shader();
-	toonShader->init("..\\res\\toon.vert", "..\\res\\toon.frag"); //Toon Shader
-
-
-	rimShader = new Shader();
-	rimShader->init("..\\res\\rim.vert", "..\\res\\rim.frag"); //Rim Shader
-
-	shader = new Shader();
-	shader->init("..\\res\\shader.vert", "..\\res\\shader.frag"); //Basic Shader
-
-	bumpShader = new Shader();
-	bumpShader->init("..\\res\\bump.vert", "..\\res\\bump.frag"); //Bump Shader
-
-
-
-	adsShader = new Shader();
-	adsShader->init("..\\res\\ads.vert", "..\\res\\ads.frag"); //ads Shader
-
-	adsBallShader = new Shader();
-	adsBallShader->init("..\\res\\adsBall.vert", "..\\res\\adsBall.frag"); //load shader
-
-	adsGroundShader = new Shader();
-	adsGroundShader->init("..\\res\\adsGround.vert", "..\\res\\adsGround.frag");
-
-
-	
-
-	shaders.push_back(adsShader);
-	shaders.push_back(rimShader);
-	shaders.push_back(fogShader);	
-	shaders.push_back(toonShader);
-	shaders.push_back(bumpShader);
 
 	Vertex vertices[] = {
 	Vertex(glm::vec3(-1.0,  1.0, 0), glm::vec2(0.0, 1.0)),
@@ -113,14 +65,20 @@ void MainGame::initSystems()
 
 	ball.mesh = new Mesh();
 	ball.mesh->loadModel("..\\res\\golf_ball.obj"); //load model
-	ball.shader = adsShader;
+	ball.shader = adsBallShader; //load shader
+	ball.diffuse = clubDiffuse; //GET BALL DIFFUSE
 	ball.texture = texture; //GET BALL TEXTURE
 	
 
 
+	club.mesh = new Mesh();
+	club.mesh->loadModel("..\\res\\iron.obj"); //load model
+	club.shader = adsIronShader; 
+	club.diffuse = clubDiffuse;
+	club.texture = clubTexture;
+	
 
-
-	myCamera.initCamera(glm::vec3(0, 0, -5), 70.0f, (float)_gameDisplay.getWidth() / _gameDisplay.getHeight(), 0.01f, 1000.0f);
+	myCamera.initCamera(glm::vec3(0, 0, -10), 70.0f, (float)_gameDisplay.getWidth() / _gameDisplay.getHeight(), 0.01f, 1000.0f);
 
 
 
@@ -131,12 +89,66 @@ void MainGame::initSystems()
 
 }
 
+
+
+void MainGame::initShaders()
+{
+
+	fogShader = new Shader();
+	fogShader->init("..\\res\\fog.vert", "..\\res\\fog.frag"); //Fog Shader
+
+	toonShader = new Shader();
+	toonShader->init("..\\res\\toon.vert", "..\\res\\toon.frag"); //Toon Shader
+
+
+	rimShader = new Shader();
+	rimShader->init("..\\res\\rim.vert", "..\\res\\rim.frag"); //Rim Shader
+
+	shader = new Shader();
+	shader->init("..\\res\\shader.vert", "..\\res\\shader.frag"); //Basic Shader
+
+	bumpShader = new Shader();
+	bumpShader->init("..\\res\\bump.vert", "..\\res\\bump.frag"); //Bump Shader
+
+	adsShader = new Shader();
+	adsShader->init("..\\res\\ads.vert", "..\\res\\ads.frag"); //ads Shader
+
+	adsBallShader = new Shader();
+	adsBallShader->init("..\\res\\adsBall.vert", "..\\res\\adsBall.frag"); //load shader
+
+	adsGroundShader = new Shader();
+	adsGroundShader->init("..\\res\\adsGround.vert", "..\\res\\adsGround.frag");
+
+	adsIronShader = new Shader();
+	adsIronShader->init("..\\res\\adsClub.vert", "..\\res\\adsClub.frag");
+
+
+
+	shaders.push_back(adsShader);
+	shaders.push_back(rimShader);
+	shaders.push_back(fogShader);
+	shaders.push_back(toonShader);
+	shaders.push_back(bumpShader);
+	shaders.push_back(adsBallShader);
+	shaders.push_back(adsGroundShader);
+	shaders.push_back(adsIronShader);
+
+}
+
+void MainGame::initTextures()
+{
+
+	texture = new Texture("..\\res\\bricks.jpg"); //load texture
+	bumpMapping = new Texture("..\\res\\n.jpg");
+	bumpTexture = new Texture("..\\res\\rock.jpg");
+	clubDiffuse = new Texture("..\\res\\golf_diffuse.jpg");
+	clubTexture = new Texture("..\\res\\golf_Texture.jpg");
+}
 void MainGame::gameLoop()
 {
 	while (_gameState != GameState::EXIT) {
 		processInput();
 		Update();
-	
 		drawGame();
 	}
 }
@@ -161,26 +173,23 @@ void MainGame::objTransform() {
 
 	//Set ground transform
 
-	ground.transform.SetPos(glm::vec3(0, 0, 0));
+	ground.transform.SetPos(glm::vec3(0, -1.5, 0));
 	ground.transform.SetRot(glm::vec3(180, 0, 180));
-	ground.transform.SetScale(glm::vec3(0.01, 0.01, 0.01));
+	ground.transform.SetScale(glm::vec3(0.05, 0.05, 0.05));
 
 	//Set club transform
 
-
+	club.transform.SetPos(glm::vec3(1 ,-1, 0.0));
+	club.transform.SetRot(glm::vec3(0 ,0, 0));
+	club.transform.SetScale(glm::vec3(0.1, 0.1, 0.1));
 
 
 	//Set ball transform
 
-	ball.transform.SetPos(glm::vec3(0.0, sinf(counter), 0.0));
+	ball.transform.SetPos(glm::vec3(0.0, -1, 0.0));
 	ball.transform.SetRot(glm::vec3(0, (counter * 5), 0.0));
 	ball.transform.SetScale(glm::vec3(0.1, 0.1, 0.1));
 }
-
-
-
-
-
 
 
 
@@ -229,15 +238,13 @@ void MainGame::linkBumpMapping(const GameObject& obj)
 
 void MainGame::linkADS(const GameObject& obj) {
 	
-	glm::vec3 lightPos(20.0f, 20.0f, 20.0f);
+	glm::vec3 lightPos(0.0f, 5.0f, -4.0f); // above and just in front of camera
 	glm::vec3 lightColor(1.0f, 1.0f, 1.0f);
-	glm::vec3 objectColour(1.0f, 0.5f, 0.31f);
-
 	
 
 	obj.shader->setVec3("lightPos", lightPos);
 	obj.shader->setVec3("lightColour", lightColor);
-	obj.shader->setVec3("objectColour", objectColour);
+	obj.shader->setInt("diffuseTexture", 0);
 
 	obj.shader->setMat4("model", obj.transform.GetModel());
 }
@@ -251,6 +258,7 @@ void MainGame::drawGame() //FIX THIS SCRIPT
 	//glDrawArrays(GL_TRIANGLES, 0, 6);
 	DrawObjects(ground);
 	DrawObjects(ball);
+	DrawObjects(club);
 	
 	
 										//	shaders[currentShader]->Bind();               //saving for later
@@ -274,10 +282,13 @@ void MainGame::DrawObjects(const GameObject& obj) {
 	obj.shader->Bind();
 	obj.shader->Update(obj.transform, myCamera);
 	
-	if (obj.shader == adsShader) {
+	if (obj.shader == adsBallShader) {
 		linkADS(obj);
 	}
 
+	if (obj.shader == adsIronShader) {
+		linkADS(obj);
+	}
 	if (obj.shader == bumpShader) {
 		linkBumpMapping(obj);
 

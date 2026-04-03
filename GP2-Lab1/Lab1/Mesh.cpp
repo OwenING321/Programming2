@@ -56,6 +56,9 @@ void Mesh::init(Vertex* vertices, unsigned int numVertices, unsigned int* indice
 
 	for (unsigned int i = 0; i < numIndices; i++)
 		model.indices.push_back(indices[i]);
+	
+
+
 
 	initModel(model);
 }
@@ -97,13 +100,18 @@ Mesh::Mesh()
 {
 	drawCount = NULL;
 }
-
 void Mesh::loadModel(const std::string& filename)
 {
-	IndexedModel model = OBJModel(filename).ToIndexedModel();
-	initModel(model);
 	
+
+	IndexedModel model = OBJModel(filename).ToIndexedModel();
+	std::cout << "Positions: " << model.positions.size() << std::endl;
+	std::cout << "Texcoords: " << model.texCoords.size() << std::endl;
+	std::cout << "Normals:   " << model.normals.size() << std::endl;
+
+	initModel(model);
 }
+
 
 Mesh::~Mesh()
 {

@@ -103,6 +103,12 @@
     <None Include="..\res\adsGround.vert">
       <Filter>Resource Files</Filter>
     </None>
+    <None Include="..\res\adsClub.frag">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="..\res\adsClub.vert">
+      <Filter>Resource Files</Filter>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <Text Include="..\res\fog.frag">
@@ -129,5 +135,16 @@
     <Text Include="..\res\ads.vert">
       <Filter>Resource Files</Filter>
     </Text>
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="..\res\golf_diffuse.jpg">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="..\res\golf_Texture.jpg">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="..\res\Grass.jpg">
+      <Filter>Resource Files</Filter>
+    </Image>
   </ItemGroup>
 </Project>
