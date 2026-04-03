@@ -78,13 +78,12 @@ void MainGame::initSystems()
 	club.texture = clubTexture;
 	
 
-	myCamera.initCamera(glm::vec3(0, 0, -10), 70.0f, (float)_gameDisplay.getWidth() / _gameDisplay.getHeight(), 0.01f, 1000.0f);
+	myCamera.initCamera(glm::vec3(0, 2, -20), 70.0f, (float)_gameDisplay.getWidth() / _gameDisplay.getHeight(), 0.01f, 1000.0f);
 
 
 
 	counter = 0.0f;
 
-	
 	
 
 }
@@ -173,22 +172,22 @@ void MainGame::objTransform() {
 
 	//Set ground transform
 
-	ground.transform.SetPos(glm::vec3(0, -1.5, 0));
-	ground.transform.SetRot(glm::vec3(180, 0, 180));
-	ground.transform.SetScale(glm::vec3(0.05, 0.05, 0.05));
+	ground.transform.SetPos(glm::vec3(0, -2, 0));
+	ground.transform.SetRot(glm::vec3(0, 0, 0));
+	ground.transform.SetScale(glm::vec3(0.1, 0.1, 0.1));
 
 	//Set club transform
 
 	club.transform.SetPos(glm::vec3(1 ,-1, 0.0));
 	club.transform.SetRot(glm::vec3(0 ,0, 0));
-	club.transform.SetScale(glm::vec3(0.1, 0.1, 0.1));
+	club.transform.SetScale(glm::vec3(0.2, 0.2, 0.2));
 
 
 	//Set ball transform
 
 	ball.transform.SetPos(glm::vec3(0.0, -1, 0.0));
 	ball.transform.SetRot(glm::vec3(0, (counter * 5), 0.0));
-	ball.transform.SetScale(glm::vec3(0.1, 0.1, 0.1));
+	ball.transform.SetScale(glm::vec3(0.07, 0.07, 0.07));
 }
 
 

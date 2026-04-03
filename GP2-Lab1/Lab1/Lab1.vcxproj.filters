@@ -109,6 +109,15 @@
     <None Include="..\res\adsClub.vert">
       <Filter>Resource Files</Filter>
     </None>
+    <None Include="..\res\iron.obj">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="..\res\golf_ball.obj">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="..\res\Ground.obj">
+      <Filter>Resource Files</Filter>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <Text Include="..\res\fog.frag">

@@ -121,6 +121,21 @@
     <Image Include="..\res\golf_Texture.jpg" />
     <Image Include="..\res\Grass.jpg" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="..\res\iron.obj">
+      <FileType>Document</FileType>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\res\golf_ball.obj">
+      <FileType>Document</FileType>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\res\Ground.obj">
+      <FileType>Document</FileType>
+    </None>
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
