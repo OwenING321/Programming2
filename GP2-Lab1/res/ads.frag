@@ -6,6 +6,7 @@ in vec2 TexCoord;
 
 uniform vec3 lightPos;
 uniform vec3 lightColour;
+
 uniform sampler2D diffuseTexture;
 
 out vec4 FragColour;

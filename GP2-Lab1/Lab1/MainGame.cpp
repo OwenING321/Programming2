@@ -167,7 +167,7 @@ void MainGame::processInput()
 	}
 }
 
-void MainGame::objTransform() {
+void MainGame::objTransform() { //Set initial object positions
 
 
 	//Set ground transform
@@ -178,14 +178,14 @@ void MainGame::objTransform() {
 
 	//Set club transform
 
-	club.transform.SetPos(glm::vec3(1 ,-1, 0.0));
+	club.transform.SetPos(glm::vec3(3 ,0, 0.0));
 	club.transform.SetRot(glm::vec3(0 ,0, 0));
 	club.transform.SetScale(glm::vec3(0.2, 0.2, 0.2));
 
 
 	//Set ball transform
 
-	ball.transform.SetPos(glm::vec3(0.0, -1, 0.0));
+	ball.transform.SetPos(glm::vec3(-2, -6, 0.0));
 	ball.transform.SetRot(glm::vec3(0, (counter * 5), 0.0));
 	ball.transform.SetScale(glm::vec3(0.07, 0.07, 0.07));
 }
@@ -195,23 +195,18 @@ void MainGame::objTransform() {
 void MainGame::KeyInput() {
 
 	const Uint8* state = SDL_GetKeyboardState(NULL);
-	bool spaceDown = state[SDL_SCANCODE_SPACE];
-
-	if (spaceDown)
-	{
-		currentShader++;
-			if (currentShader >= shaders.size())
-			{
-				currentShader = 0;
-			}
-	}
+	clubController.HandleInput(state[SDL_SCANCODE_SPACE]); // pass the action of the spacebar to the club controller
 
 }
+/*if (currentShader >= shaders.size())
+			{
+				currentShader = 0;
+			}*/
 void MainGame::Update()
 {
 
 	objTransform();
-
+	clubController.Update(club.transform); //Conect Club class to club transform
 	KeyInput();
 
 	counter = counter + 0.01f;
@@ -219,19 +214,19 @@ void MainGame::Update()
 
 void MainGame::linkBumpMapping(const GameObject& obj)
 {
-	GLuint diffuseLoc = glGetUniformLocation(bumpShader->ID(), "diffuse");
+      	GLuint diffuseLoc = glGetUniformLocation(bumpShader->ID(), "diffuse");
 	GLuint normalLoc = glGetUniformLocation(bumpShader->ID(), "diffuse2");
 
 
 	//set textures
 	glActiveTexture(GL_TEXTURE0);
 	obj.diffuse->Bind(0);
-	glUniform1i(diffuseLoc, 0);   // tell GLSL that "diffuse" = texture unit 0
+	glUniform1i(diffuseLoc, 0);   // diffuse = texture unit 0
 
 
 	glActiveTexture(GL_TEXTURE1);
 	obj.normalMap->Bind(1);
-	glUniform1i(normalLoc, 1);    // tell GLSL that "diffuse2" = texture unit 1
+	glUniform1i(normalLoc, 1);    
 
 }
 

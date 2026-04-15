@@ -8,7 +8,7 @@
 #include "transform.h"
 #include "Camera.h"
 #include "GameObject.h"
-
+#include "Club.h"
 enum class GameState{PLAY, EXIT};
 
 class MainGame
@@ -31,6 +31,8 @@ private:
 	void gameLoop();
 	void drawGame();
 	void DrawObjects(const GameObject& obj);
+	void SwingClubBack();
+	void SwingClubForward();
 	void Update();
 	void linkBumpMapping(const GameObject& obj);
 	void linkADS(const GameObject& obj);
@@ -44,7 +46,9 @@ private:
 	GameObject ground;
 	GameObject ball;
 	GameObject club;
+	GameObject driver;
 
+	Club clubController; 
 
 	Mesh* groundMesh;
 	Texture* groundTexture;
