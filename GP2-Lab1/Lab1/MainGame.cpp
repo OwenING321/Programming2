@@ -208,13 +208,38 @@ void MainGame::Update()
 	objTransform();
 	clubController.Update(club.transform); //Conect Club class to club transform
 	KeyInput();
-
+	DetectBallHit();
 	counter = counter + 0.01f;
+}
+
+void MainGame::DetectBallHit() {
+
+	//Simple hit detection based on distance between club and ball, can be improved with more complex collision detection if needed
+
+	if (clubController.swingState == SwingState::FORWARD){
+		float dist = glm::distance(*club.transform.GetPos(), *ball.transform.GetPos());
+
+	if (dist < 1.0f) { // If the club is close enough to the ball, we consider it a hit
+
+		glm::vec3 launchDist = BallLaunch(club); // Call the function to launch the ball
+
+		//ball apply impulse
+
+	}
+}
+
+}
+
+vec3 MainGame::BallLaunch(GameObject& obj) {
+
+	std::cout << "Ball Hit!" << std::endl;
+
+	return glm::vec3(0,0,0);
 }
 
 void MainGame::linkBumpMapping(const GameObject& obj)
 {
-      	GLuint diffuseLoc = glGetUniformLocation(bumpShader->ID(), "diffuse");
+    GLuint diffuseLoc = glGetUniformLocation(bumpShader->ID(), "diffuse");
 	GLuint normalLoc = glGetUniformLocation(bumpShader->ID(), "diffuse2");
 
 

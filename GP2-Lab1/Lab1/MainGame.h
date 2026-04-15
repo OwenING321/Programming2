@@ -1,6 +1,7 @@
 #pragma once
 #include <SDL\SDL.h>
 #include <GL/glew.h>
+#include <glm/glm.hpp>
 #include "Display.h" 
 #include "Shader.h"
 #include "Mesh.h"
@@ -9,6 +10,9 @@
 #include "Camera.h"
 #include "GameObject.h"
 #include "Club.h"
+
+using namespace glm;
+
 enum class GameState{PLAY, EXIT};
 
 class MainGame
@@ -31,8 +35,9 @@ private:
 	void gameLoop();
 	void drawGame();
 	void DrawObjects(const GameObject& obj);
-	void SwingClubBack();
-	void SwingClubForward();
+	void DetectBallHit();
+
+	vec3 BallLaunch(GameObject& obj);
 	void Update();
 	void linkBumpMapping(const GameObject& obj);
 	void linkADS(const GameObject& obj);

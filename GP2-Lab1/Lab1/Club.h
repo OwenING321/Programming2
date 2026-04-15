@@ -20,7 +20,7 @@ public:
 	void HandleInput(bool spaceDown);
 
 
-	float GetXRot() { return currentX; }
+	float const GetXRot() { return currentX; }
 	
 
 
