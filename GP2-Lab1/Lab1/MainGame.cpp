@@ -213,7 +213,7 @@ void MainGame::Update()
 
 	
 	clubController.Update(club.transform); //Conect Club class to club transform
-	ballController.Update(ball.transform, 0.61f); //Connect Ball class to ball transform
+	ballController.Update(ball.transform, 0.016f); //Connect Ball class to ball transform
 
 	KeyInput();
 	DetectBallHit();
@@ -254,15 +254,16 @@ vec3 MainGame::BallLaunch(Club& club) {
 
 	
 	
-	float angle = glm::radians(club.currentX); // Get the current x rotation of the club, which represents how far back it was swung
+	float angle = glm::radians(club.loftAngle); // Get the current x rotation of the club, which represents how far back it was swung
+
 	glm::vec3 dir;
-	dir.x = 0;
+	dir.x = 0; // glm::radians(((float)rand() / RAND_MAX) * (60.0f - 30.0f));
 	dir.y = sin(angle);
 	dir.z = cos(angle);
 
 	dir = normalize(dir); // Normalize the direction vector
 
-	float power = (club.forwardSpeed * (club.pulledBackX / club.max_backSwing_rot_x)) * 5; //POWER_SCALE;
+	float power = (club.forwardSpeed * (club.pulledBackX / club.max_backSwing_rot_x)); //POWER_SCALE;
 
 	std::cout << "power level:" << " + " << power << std::endl;
 	return power * dir;

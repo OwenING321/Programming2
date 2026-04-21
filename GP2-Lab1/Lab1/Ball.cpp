@@ -5,7 +5,7 @@
 
 void Ball::ApplyImapct(const glm::vec3& launchdist)
 {
-	velocity += launchdist;
+	velocity += launchdist * 30.0f;
 	std::cout << "velocity: " << velocity.x << ", " << velocity.y << ", " << velocity.z << std::endl;
 }
 
@@ -19,9 +19,14 @@ void Ball::Update(Transform& transform, float deltaTime)
 
 	if (pos.y <= BALL_POS) {
 		
-		pos.y = -6.0f; //simple ground collision
-		velocity.y = 0.0f;
-		velocity *= 0.5f; 
+		pos.y = BALL_POS; //simple ground collision
+
+		if (velocity.y < 0.0f)
+			velocity.y = 0.0f;
+
+		// Rolling friction
+		velocity.x *= 0.9f;
+		velocity.z *= 0.9f;
 	}
 
 	velocity *= drag; //apply drag to velocity
