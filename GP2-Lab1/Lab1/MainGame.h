@@ -10,6 +10,8 @@
 #include "Camera.h"
 #include "GameObject.h"
 #include "Club.h"
+#include "Ball.h"
+#include "Macros.h"
 
 using namespace glm;
 
@@ -37,11 +39,12 @@ private:
 	void DrawObjects(const GameObject& obj);
 	void DetectBallHit();
 
-	vec3 BallLaunch(GameObject& obj);
+	vec3 BallLaunch(Club& club);
 	void Update();
 	void linkBumpMapping(const GameObject& obj);
 	void linkADS(const GameObject& obj);
 	void KeyInput();
+
 
 	Display _gameDisplay;
 	GameState _gameState;
@@ -54,6 +57,7 @@ private:
 	GameObject driver;
 
 	Club clubController; 
+	Ball ballController;
 
 	Mesh* groundMesh;
 	Texture* groundTexture;

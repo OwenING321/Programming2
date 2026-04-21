@@ -27,6 +27,8 @@ void MainGame::run()
 {
 	initSystems();
 	gameLoop();
+
+	
 	
 }
 
@@ -84,7 +86,7 @@ void MainGame::initSystems()
 
 	counter = 0.0f;
 
-	
+	objTransform();
 
 }
 
@@ -186,7 +188,7 @@ void MainGame::objTransform() { //Set initial object positions
 	//Set ball transform
 
 	ball.transform.SetPos(glm::vec3(-2, -6, 0.0));
-	ball.transform.SetRot(glm::vec3(0, (counter * 5), 0.0));
+	/*ball.transform.SetRot(glm::vec3(0, (counter * 5), 0.0));*/
 	ball.transform.SetScale(glm::vec3(0.07, 0.07, 0.07));
 }
 
@@ -197,6 +199,10 @@ void MainGame::KeyInput() {
 	const Uint8* state = SDL_GetKeyboardState(NULL);
 	clubController.HandleInput(state[SDL_SCANCODE_SPACE]); // pass the action of the spacebar to the club controller
 
+	if ((state[SDL_SCANCODE_R])) {
+		ballController.ResetBall(ball.transform);
+	}
+
 }
 /*if (currentShader >= shaders.size())
 			{
@@ -205,8 +211,10 @@ void MainGame::KeyInput() {
 void MainGame::Update()
 {
 
-	objTransform();
+	
 	clubController.Update(club.transform); //Conect Club class to club transform
+	ballController.Update(ball.transform, 0.61f); //Connect Ball class to ball transform
+
 	KeyInput();
 	DetectBallHit();
 	counter = counter + 0.01f;
@@ -215,14 +223,26 @@ void MainGame::Update()
 void MainGame::DetectBallHit() {
 
 	//Simple hit detection based on distance between club and ball, can be improved with more complex collision detection if needed
+	
 
 	if (clubController.swingState == SwingState::FORWARD){
-		float dist = glm::distance(*club.transform.GetPos(), *ball.transform.GetPos());
 
+		glm::vec3 clubFacePos = club.transform.GetModel() * glm::vec4(-24, -26.5, 0, 1); // Approximate position of the club face in model space
+		glm::vec3 ballPos = ball.transform.GetModel() * glm::vec4(0,0,0,1);
+
+		std::cout << clubFacePos.y << " = club pos" << std::endl;
+
+		
+		float dist = glm::distance(clubFacePos, ballPos);
+
+		
 	if (dist < 1.0f) { // If the club is close enough to the ball, we consider it a hit
 
-		glm::vec3 launchDist = BallLaunch(club); // Call the function to launch the ball
+		std::cout << "Hit Detected! Distance: " << dist << std::endl;
 
+		glm::vec3 launchDist = BallLaunch(clubController); // Call the function to launch the ball
+
+		ballController.ApplyImapct(launchDist);
 		//ball apply impulse
 
 	}
@@ -230,11 +250,22 @@ void MainGame::DetectBallHit() {
 
 }
 
-vec3 MainGame::BallLaunch(GameObject& obj) {
+vec3 MainGame::BallLaunch(Club& club) {
 
-	std::cout << "Ball Hit!" << std::endl;
+	
+	
+	float angle = glm::radians(club.currentX); // Get the current x rotation of the club, which represents how far back it was swung
+	glm::vec3 dir;
+	dir.x = 0;
+	dir.y = sin(angle);
+	dir.z = cos(angle);
 
-	return glm::vec3(0,0,0);
+	dir = normalize(dir); // Normalize the direction vector
+
+	float power = (club.forwardSpeed * (club.pulledBackX / club.max_backSwing_rot_x)) * 5; //POWER_SCALE;
+
+	std::cout << "power level:" << " + " << power << std::endl;
+	return power * dir;
 }
 
 void MainGame::linkBumpMapping(const GameObject& obj)

@@ -24,20 +24,20 @@ public:
 	
 
 
-private:
-
 	float max_backSwing_rot_x = 2.0f; // Maximum rotation angle for swinging back x 
-
 	float currentX = 0.0f; // Current rotation angle around x-axis
-
-
+	float forwardSpeed = 3.0f; // Speed of swinging forward in degrees per second
 	float pulledBackX = 0.0f; // used to store the x rotation back swing so that it can be mirrored for the forward swing
 
+
+private:
+
+	
 	
 	float deltaTime = 0.016f;
 
 	float pullBackSpeed = 0.75f; // Speed of swinging back in degrees per second
-	float forwardSpeed = 3.0f; // Speed of swinging forward in degrees per second
+	
 	float postSwingSpeed = 0.750f; // Speed of returning to idle position after swing in degrees per second
 
 };

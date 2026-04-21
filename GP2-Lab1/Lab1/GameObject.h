@@ -5,7 +5,11 @@
 #include "Texture.h"
 
 
-struct GameObject {
+class GameObject {
+
+
+public:
+	
 
 	Mesh* mesh;
 	Shader* shader;
@@ -14,6 +18,9 @@ struct GameObject {
 
 	Texture* diffuse;
 	Texture* normalMap;
+
+
+protected:
 
 
 };
