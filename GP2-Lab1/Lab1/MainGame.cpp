@@ -1,6 +1,7 @@
 #include "MainGame.h"
 #include <iostream>
 #include <string>
+#include "Macros.h"
 
 unsigned int indices[] = { 0, 1, 2 };
 Transform transform;
@@ -79,6 +80,10 @@ void MainGame::initSystems()
 	club.diffuse = clubDiffuse;
 	club.texture = clubTexture;
 	
+
+	
+
+	//camera pos gets overwritten in update
 
 	myCamera.initCamera(glm::vec3(0, 2, -20), 70.0f, (float)_gameDisplay.getWidth() / _gameDisplay.getHeight(), 0.01f, 1000.0f);
 
@@ -174,9 +179,10 @@ void MainGame::objTransform() { //Set initial object positions
 
 	//Set ground transform
 
-	ground.transform.SetPos(glm::vec3(0, -2, 0));
+	ground.transform.SetPos(glm::vec3(0, -6.1, 0));
 	ground.transform.SetRot(glm::vec3(0, 0, 0));
-	ground.transform.SetScale(glm::vec3(0.1, 0.1, 0.1));
+	ground.transform.SetScale(glm::vec3(5, 0, 5));
+
 
 	//Set club transform
 
@@ -187,8 +193,7 @@ void MainGame::objTransform() { //Set initial object positions
 
 	//Set ball transform
 
-	ball.transform.SetPos(glm::vec3(-2, -6, 0.0));
-	/*ball.transform.SetRot(glm::vec3(0, (counter * 5), 0.0));*/
+	ball.transform.SetPos(glm::vec3(-2, -6, 0.0));	
 	ball.transform.SetScale(glm::vec3(0.07, 0.07, 0.07));
 }
 
@@ -200,9 +205,39 @@ void MainGame::KeyInput() {
 	clubController.HandleInput(state[SDL_SCANCODE_SPACE]); // pass the action of the spacebar to the club controller
 
 	if ((state[SDL_SCANCODE_R])) {
-		ballController.ResetBall(ball.transform);
+
+		ResetGame();
+		
+
 	}
 
+	if ((state[SDL_SCANCODE_RETURN])) {
+
+		if (ballController.isStopped() && ballLaunched)
+		NextHit();
+		
+	}
+
+}
+
+void MainGame::ResetGame() {
+
+
+	ballController.ResetBall(ball.transform);
+	ballLaunched = false;
+	myCamera.setPos(camPos);
+	myCamera.setForward(glm::vec3(0, 0, 1)); // Reset camera forward direction
+
+}
+
+void MainGame::NextHit() {
+
+	ballLaunched = false;
+
+	myCamera.setPos(camPos);
+	myCamera.setForward(glm::vec3(0, 0, 1)); // Reset camera forward direction
+
+	
 }
 /*if (currentShader >= shaders.size())
 			{
@@ -213,11 +248,31 @@ void MainGame::Update()
 
 	
 	clubController.Update(club.transform); //Conect Club class to club transform
-	ballController.Update(ball.transform, 0.016f); //Connect Ball class to ball transform
+	ballController.Update(ball.transform, 0.01f); //Connect Ball class to ball transform
 
+	if (ballLaunched) {
+
+		UpdateCamera();
+	}
+	
 	KeyInput();
 	DetectBallHit();
 	counter = counter + 0.01f;
+}
+
+void MainGame::UpdateCamera() {
+
+	glm::vec3 ballPos = ball.transform.GetModel() * glm::vec4(0, 0, 0, 1);
+
+	glm::vec3 newCamPos = ballPos * BALL_CAM_OFFSET_MULTIPLYER + camPos;
+
+
+	myCamera.setForward(glm::vec3(0,0,1)); // Make camera look at ball
+
+	myCamera.lookAt(ballPos); // Make camera look at ball
+	myCamera.setPos(newCamPos); // Set camera position based on ball position with an offset
+
+
 }
 
 void MainGame::DetectBallHit() {
@@ -246,6 +301,8 @@ void MainGame::DetectBallHit() {
 		//ball apply impulse
 
 	}
+
+	
 }
 
 }
@@ -257,15 +314,18 @@ vec3 MainGame::BallLaunch(Club& club) {
 	float angle = glm::radians(club.loftAngle); // Get the current x rotation of the club, which represents how far back it was swung
 
 	glm::vec3 dir;
-	dir.x = 0; // glm::radians(((float)rand() / RAND_MAX) * (60.0f - 30.0f));
+	dir.x = glm::radians(((float)rand() / RAND_MAX) * (40.0f - 30.0f));
 	dir.y = sin(angle);
 	dir.z = cos(angle);
 
 	dir = normalize(dir); // Normalize the direction vector
 
-	float power = (club.forwardSpeed * (club.pulledBackX / club.max_backSwing_rot_x)); //POWER_SCALE;
+	float power = (club.forwardSpeed * (club.pulledBackX / club.max_backSwing_rot_x) * 13); //POWER_SCALE;
 
 	std::cout << "power level:" << " + " << power << std::endl;
+
+	ballLaunched = true;
+
 	return power * dir;
 }
 

@@ -21,7 +21,19 @@ public:
 
 	}
 
-	glm::vec3 getPos() const {	return pos;	}
+	glm::vec3 getPos() const {	return pos;	}\
+	
+	void setPos(const glm::vec3& newPos) {
+		pos = newPos;
+		}
+
+	void lookAt(const glm::vec3& target) {
+		forward = glm::normalize(target - pos);
+	}
+
+	void setForward(const glm::vec3& newForward) {
+		forward = newForward; //reset camera to be pointing in right direction
+	}
 
 	inline glm::mat4 GetViewProjection() const
 	{

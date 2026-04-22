@@ -7,10 +7,6 @@
       "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab1\\Lab1.vcxproj|solutionrelative:Lab1\\Ball.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab1\\Lab1.vcxproj|C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\Lab1\\Club.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab1\\Lab1.vcxproj|solutionrelative:Lab1\\Club.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab1\\Lab1.vcxproj|C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\Lab1\\Club.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab1\\Lab1.vcxproj|solutionrelative:Lab1\\Club.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
@@ -19,20 +15,32 @@
       "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab1\\Lab1.vcxproj|solutionrelative:Lab1\\MainGame.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab1\\Lab1.vcxproj|C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\Lab1\\Club.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab1\\Lab1.vcxproj|solutionrelative:Lab1\\Club.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab1\\Lab1.vcxproj|C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\res\\iron.obj||{58961B49-13E0-48C0-9258-13CBC4D40279}",
+      "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab1\\Lab1.vcxproj|solutionrelative:res\\iron.obj||{58961B49-13E0-48C0-9258-13CBC4D40279}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab1\\Lab1.vcxproj|C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\Lab1\\Ball.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab1\\Lab1.vcxproj|solutionrelative:Lab1\\Ball.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab1\\Lab1.vcxproj|C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\Lab1\\MainGame.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab1\\Lab1.vcxproj|solutionrelative:Lab1\\MainGame.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab1\\Lab1.vcxproj|C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\Lab1\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab1\\Lab1.vcxproj|solutionrelative:Lab1\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab1\\Lab1.vcxproj|C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\Lab1\\Macros.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab1\\Lab1.vcxproj|solutionrelative:Lab1\\Macros.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab1\\Lab1.vcxproj|C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\Lab1\\camera.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab1\\Lab1.vcxproj|solutionrelative:Lab1\\camera.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab1\\Lab1.vcxproj|C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\Lab1\\MainGame.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab1\\Lab1.vcxproj|solutionrelative:Lab1\\MainGame.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab1\\Lab1.vcxproj|C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\Lab1\\Macros.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab1\\Lab1.vcxproj|solutionrelative:Lab1\\Macros.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab1\\Lab1.vcxproj|C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\Lab1\\GameObject.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
@@ -45,14 +53,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab1\\Lab1.vcxproj|C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\Lab1\\Transform.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab1\\Lab1.vcxproj|solutionrelative:Lab1\\Transform.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab1\\Lab1.vcxproj|C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\Lab1\\camera.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab1\\Lab1.vcxproj|solutionrelative:Lab1\\camera.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab1\\Lab1.vcxproj|C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\res\\iron.obj||{58961B49-13E0-48C0-9258-13CBC4D40279}",
-      "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab1\\Lab1.vcxproj|solutionrelative:res\\iron.obj||{58961B49-13E0-48C0-9258-13CBC4D40279}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab1\\Lab1.vcxproj|C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\res\\adsGround.frag||{8B382828-6202-11D1-8870-0000F87579D2}",
@@ -196,15 +196,15 @@
       "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab1\\Lab1.vcxproj|solutionrelative:Lab1\\Display.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\deps\\include\\glm\\gtc\\matrix_transform.inl||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:deps\\include\\glm\\gtc\\matrix_transform.inl||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab1\\Lab1.vcxproj|C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\Lab1\\stb_image.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}|Lab1\\Lab1.vcxproj|solutionrelative:Lab1\\stb_image.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\OINGRA300\\Downloads\\obj_loader\\obj_loader.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\deps\\include\\glm\\gtc\\matrix_transform.inl||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:deps\\include\\glm\\gtc\\matrix_transform.inl||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     }
   ],
   "DocumentGroupContainers": [
@@ -214,7 +214,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 12,
           "Children": [
             {
               "$type": "Document",
@@ -235,88 +235,15 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "Ball.cpp",
-              "DocumentMoniker": "C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\Lab1\\Ball.cpp",
-              "RelativeDocumentMoniker": "Lab1\\Ball.cpp",
-              "ToolTip": "C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\Lab1\\Ball.cpp",
-              "RelativeToolTip": "Lab1\\Ball.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAA4AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-04-21T11:35:42.252Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 4,
-              "Title": "Ball.h",
-              "DocumentMoniker": "C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\Lab1\\Ball.h",
-              "RelativeDocumentMoniker": "Lab1\\Ball.h",
-              "ToolTip": "C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\Lab1\\Ball.h",
-              "RelativeToolTip": "Lab1\\Ball.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAmAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-04-21T11:31:31.234Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 19,
-              "Title": "ads.vert",
-              "DocumentMoniker": "C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\res\\ads.vert",
-              "RelativeDocumentMoniker": "res\\ads.vert",
-              "ToolTip": "C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\res\\ads.vert",
-              "RelativeToolTip": "res\\ads.vert",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2026-03-16T10:34:02.266Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 20,
-              "Title": "ads.frag",
-              "DocumentMoniker": "C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\res\\ads.frag",
-              "RelativeDocumentMoniker": "res\\ads.frag",
-              "ToolTip": "C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\res\\ads.frag",
-              "RelativeToolTip": "res\\ads.frag",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2026-03-16T10:34:32.608Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "GameObject.h",
-              "DocumentMoniker": "C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\Lab1\\GameObject.h",
-              "RelativeDocumentMoniker": "Lab1\\GameObject.h",
-              "ToolTip": "C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\Lab1\\GameObject.h",
-              "RelativeToolTip": "Lab1\\GameObject.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-03-30T10:32:42.891Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 28,
-              "Title": "Texture.cpp",
-              "DocumentMoniker": "C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\Lab1\\Texture.cpp",
-              "RelativeDocumentMoniker": "Lab1\\Texture.cpp",
-              "ToolTip": "C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\Lab1\\Texture.cpp",
-              "RelativeToolTip": "Lab1\\Texture.cpp",
-              "ViewState": "AgIAABQAAAAAAAAAAAAiwEAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-02-11T14:39:20.595Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 12,
               "Title": "iron.obj",
               "DocumentMoniker": "C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\res\\iron.obj",
               "RelativeDocumentMoniker": "res\\iron.obj",
               "ToolTip": "C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\res\\iron.obj",
               "RelativeToolTip": "res\\iron.obj",
               "Icon": "00000000-0000-0000-0000-000000000000.000000|iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAENSURBVDhPjZPNDYMwDIVDxAlxYJR2hCKOSKzQEZiCaxmGIxIjtJu0B35upH4mrgCRlE8ydtLk2XFStafv\u002B8s4jm8YYjt9jDHGRguyuaoqAzslIqw3p2nKdkYkwAcLtNZdXddJ27b8g5BlmSrL8jPP8y2O45eIIYbXvs17ZC1MhAKU6Npss9vRAq1lL1WFPHIAUU9VCYl0GipQQzYBcdM0bAC\u002BKAqO94S2MRDpaJxgUsqjsz4xBsMw2GjbWDt1/IAo5uuEh63eh5mm6Y41Gh\u002BASqAIkyvaQ1nZo5H0CB9IxO/ABTLleW5HW\u002BQYvwpcSDNdTfQKRFEU0JGuFH7\u002BNtGHNHjVxPN/MuHolpRS6gsdswxexzQFmAAAAABJRU5ErkJggg==",
-              "WhenOpened": "2026-04-03T15:15:56.863Z"
+              "WhenOpened": "2026-04-03T15:15:56.863Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -332,45 +259,45 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 3,
               "Title": "Club.h",
               "DocumentMoniker": "C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\Lab1\\Club.h",
               "RelativeDocumentMoniker": "Lab1\\Club.h",
               "ToolTip": "C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\Lab1\\Club.h",
               "RelativeToolTip": "Lab1\\Club.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAABAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACUAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
               "WhenOpened": "2026-04-15T15:09:26.934Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 6,
               "Title": "MainGame.h",
               "DocumentMoniker": "C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\Lab1\\MainGame.h",
               "RelativeDocumentMoniker": "Lab1\\MainGame.h",
               "ToolTip": "C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\Lab1\\MainGame.h",
               "RelativeToolTip": "Lab1\\MainGame.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAATAAAAAAAAAA==",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAmwCAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
               "WhenOpened": "2026-01-26T10:50:36.061Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 2,
               "Title": "MainGame.cpp",
               "DocumentMoniker": "C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\Lab1\\MainGame.cpp",
               "RelativeDocumentMoniker": "Lab1\\MainGame.cpp",
               "ToolTip": "C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\Lab1\\MainGame.cpp",
               "RelativeToolTip": "Lab1\\MainGame.cpp",
-              "ViewState": "AgIAAN8AAAAAAAAAAAAAwAkBAABSAAAAAAAAAA==",
+              "ViewState": "AgIAAOEAAAAAAAAAAAAmwP4AAAACAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-01-26T10:51:33.678Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 11,
               "Title": "Ground.h",
               "DocumentMoniker": "C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\Lab1\\Ground.h",
               "RelativeDocumentMoniker": "Lab1\\Ground.h",
@@ -382,7 +309,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 7,
               "Title": "main.cpp",
               "DocumentMoniker": "C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\Lab1\\main.cpp",
               "RelativeDocumentMoniker": "Lab1\\main.cpp",
@@ -394,32 +321,130 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 8,
+              "Title": "camera.h",
+              "DocumentMoniker": "C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\Lab1\\camera.h",
+              "RelativeDocumentMoniker": "Lab1\\camera.h",
+              "ToolTip": "C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\Lab1\\camera.h",
+              "RelativeToolTip": "Lab1\\camera.h",
+              "ViewState": "AgIAAAcAAAAAAAAAAADwvx8AAAACAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-02-16T09:50:49.009Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Ball.h",
+              "DocumentMoniker": "C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\Lab1\\Ball.h",
+              "RelativeDocumentMoniker": "Lab1\\Ball.h",
+              "ToolTip": "C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\Lab1\\Ball.h",
+              "RelativeToolTip": "Lab1\\Ball.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-04-21T11:31:31.234Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 51,
+              "Title": "matrix_transform.inl",
+              "DocumentMoniker": "C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\deps\\include\\glm\\gtc\\matrix_transform.inl",
+              "RelativeDocumentMoniker": "deps\\include\\glm\\gtc\\matrix_transform.inl",
+              "ToolTip": "C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\deps\\include\\glm\\gtc\\matrix_transform.inl",
+              "RelativeToolTip": "deps\\include\\glm\\gtc\\matrix_transform.inl",
+              "ViewState": "AgIAAOQBAAAAAAAAAADwv/4BAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
+              "WhenOpened": "2026-02-20T12:33:35.748Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Ball.cpp",
+              "DocumentMoniker": "C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\Lab1\\Ball.cpp",
+              "RelativeDocumentMoniker": "Lab1\\Ball.cpp",
+              "ToolTip": "C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\Lab1\\Ball.cpp",
+              "RelativeToolTip": "Lab1\\Ball.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-04-21T11:35:42.252Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Macros.h",
+              "DocumentMoniker": "C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\Lab1\\Macros.h",
+              "RelativeDocumentMoniker": "Lab1\\Macros.h",
+              "ToolTip": "C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\Lab1\\Macros.h",
+              "RelativeToolTip": "Lab1\\Macros.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-04-21T12:54:44.764Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
               "Title": "Club.cpp",
               "DocumentMoniker": "C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\Lab1\\Club.cpp",
               "RelativeDocumentMoniker": "Lab1\\Club.cpp",
               "ToolTip": "C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\Lab1\\Club.cpp",
               "RelativeToolTip": "Lab1\\Club.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAKAAAAAAAAAA==",
+              "ViewState": "AgIAACcAAAAAAAAAAAAAACgAAAAPAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-04-21T12:56:11.103Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "Macros.h",
-              "DocumentMoniker": "C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\Lab1\\Macros.h",
-              "RelativeDocumentMoniker": "Lab1\\Macros.h",
-              "ToolTip": "C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\Lab1\\Macros.h",
-              "RelativeToolTip": "Lab1\\Macros.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAXAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-04-21T12:54:44.764Z"
+              "DocumentIndex": 28,
+              "Title": "Texture.cpp",
+              "DocumentMoniker": "C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\Lab1\\Texture.cpp",
+              "RelativeDocumentMoniker": "Lab1\\Texture.cpp",
+              "ToolTip": "C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\Lab1\\Texture.cpp",
+              "RelativeToolTip": "Lab1\\Texture.cpp",
+              "ViewState": "AgIAABQAAAAAAAAAAAAiwEAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-02-11T14:39:20.595Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 10,
+              "Title": "GameObject.h",
+              "DocumentMoniker": "C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\Lab1\\GameObject.h",
+              "RelativeDocumentMoniker": "Lab1\\GameObject.h",
+              "ToolTip": "C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\Lab1\\GameObject.h",
+              "RelativeToolTip": "Lab1\\GameObject.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-03-30T10:32:42.891Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "ads.frag",
+              "DocumentMoniker": "C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\res\\ads.frag",
+              "RelativeDocumentMoniker": "res\\ads.frag",
+              "ToolTip": "C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\res\\ads.frag",
+              "RelativeToolTip": "res\\ads.frag",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-03-16T10:34:32.608Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "ads.vert",
+              "DocumentMoniker": "C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\res\\ads.vert",
+              "RelativeDocumentMoniker": "res\\ads.vert",
+              "ToolTip": "C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\res\\ads.vert",
+              "RelativeToolTip": "res\\ads.vert",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-03-16T10:34:02.266Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
               "Title": "Transform.h",
               "DocumentMoniker": "C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\Lab1\\Transform.h",
               "RelativeDocumentMoniker": "Lab1\\Transform.h",
@@ -428,18 +453,6 @@
               "ViewState": "AgIAAAcAAAAAAAAAAAAawB8AAAAZAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
               "WhenOpened": "2026-02-11T15:48:50.96Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "camera.h",
-              "DocumentMoniker": "C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\Lab1\\camera.h",
-              "RelativeDocumentMoniker": "Lab1\\camera.h",
-              "ToolTip": "C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\Lab1\\camera.h",
-              "RelativeToolTip": "Lab1\\camera.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAASAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-02-16T09:50:49.009Z"
             },
             {
               "$type": "Document",
@@ -813,7 +826,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 50,
+              "DocumentIndex": 49,
               "Title": "stb_image.h",
               "DocumentMoniker": "C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\Lab1\\stb_image.h",
               "RelativeDocumentMoniker": "Lab1\\stb_image.h",
@@ -825,19 +838,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 49,
-              "Title": "matrix_transform.inl",
-              "DocumentMoniker": "C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\deps\\include\\glm\\gtc\\matrix_transform.inl",
-              "RelativeDocumentMoniker": "deps\\include\\glm\\gtc\\matrix_transform.inl",
-              "ToolTip": "C:\\Users\\oweni\\OneDrive\\Documents\\GitHub\\Programming2\\GP2-Lab1\\deps\\include\\glm\\gtc\\matrix_transform.inl",
-              "RelativeToolTip": "deps\\include\\glm\\gtc\\matrix_transform.inl",
-              "ViewState": "AgIAAO0AAAAAAAAAAAD4vwMBAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
-              "WhenOpened": "2026-02-20T12:33:35.748Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 51,
+              "DocumentIndex": 50,
               "Title": "obj_loader.cpp",
               "DocumentMoniker": "C:\\Users\\OINGRA300\\Downloads\\obj_loader\\obj_loader.cpp",
               "RelativeDocumentMoniker": "..\\..\\..\\..\\..\\..\\OINGRA300\\Downloads\\obj_loader\\obj_loader.cpp",

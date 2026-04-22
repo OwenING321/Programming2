@@ -28,6 +28,7 @@ public:
 
 	void run();
 
+	bool ballLaunched = false;
 private:
 
 	void initSystems();
@@ -41,6 +42,10 @@ private:
 
 	vec3 BallLaunch(Club& club);
 	void Update();
+	void UpdateCamera();
+	void ResetGame();
+	void NextHit();
+
 	void linkBumpMapping(const GameObject& obj);
 	void linkADS(const GameObject& obj);
 	void KeyInput();
@@ -91,5 +96,8 @@ private:
 	
 
 	float counter = 0.0f;
+
+
+	glm::vec3 camPos = glm::vec3(0, 2, -20);
 };
  
