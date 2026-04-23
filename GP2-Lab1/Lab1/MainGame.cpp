@@ -70,7 +70,7 @@ void MainGame::initSystems()
 	ball.mesh->loadModel("..\\res\\golf_ball.obj"); //load model
 	ball.shader = adsBallShader; //load shader
 	ball.diffuse = clubDiffuse; //GET BALL DIFFUSE
-	ball.texture = texture; //GET BALL TEXTURE
+	ball.texture = golfBallTexture; //GET BALL TEXTURE
 	
 
 
@@ -207,14 +207,20 @@ void MainGame::KeyInput() {
 	if ((state[SDL_SCANCODE_R])) {
 
 		ResetGame();
+		RealignClub(); // Move club back to be aligned with ball for next hit
 		
 
 	}
 
 	if ((state[SDL_SCANCODE_RETURN])) {
 
-		if (ballController.isStopped() && ballLaunched)
-		NextHit();
+		if (ballController.isStopped() && ballLaunched) {
+
+			NextHit();
+			RealignClub(); // Move club back to be aligned with ball for next hit
+
+		}
+		
 		
 	}
 
@@ -234,10 +240,28 @@ void MainGame::NextHit() {
 
 	ballLaunched = false;
 
-	myCamera.setPos(camPos);
+	myCamera.setPos(GetBallPos() + camPos); // reset camera to be on new ball pos
+
 	myCamera.setForward(glm::vec3(0, 0, 1)); // Reset camera forward direction
 
+	std::cout << GetBallPos().x << ", " << GetBallPos().y << ", " << GetBallPos().z << std::endl;
+	std::cout << GetClubPos().x << ", " << GetClubPos().y << ", " << GetClubPos().z << std::endl;
 	
+}
+
+vec3 MainGame::RealignClub() {
+
+	GetBallPos(); // Get current ball position
+	GetClubPos(); // Get current club position	
+
+	glm::vec3 clubOffSet = glm::vec3(-4.6, BALL_POS, 0); // Approximate offset from club transform to club face in model space
+	
+	glm::vec3 setClubPos = GetBallPos() - clubOffSet;
+
+	club.transform.SetPos(setClubPos); // Set club position to be aligned with ball for next hit
+
+	return setClubPos;
+
 }
 /*if (currentShader >= shaders.size())
 			{
@@ -262,38 +286,32 @@ void MainGame::Update()
 
 void MainGame::UpdateCamera() {
 
-	glm::vec3 ballPos = ball.transform.GetModel() * glm::vec4(0, 0, 0, 1);
+	
 
-	glm::vec3 newCamPos = ballPos * BALL_CAM_OFFSET_MULTIPLYER + camPos;
+	glm::vec3 newCamPos = GetBallPos() * BALL_CAM_OFFSET_MULTIPLYER + camPos; //
 
 
 	myCamera.setForward(glm::vec3(0,0,1)); // Make camera look at ball
 
-	myCamera.lookAt(ballPos); // Make camera look at ball
+	myCamera.lookAt(GetBallPos()); // Make camera look at ball
 	myCamera.setPos(newCamPos); // Set camera position based on ball position with an offset
 
 
 }
 
 void MainGame::DetectBallHit() {
-
-	//Simple hit detection based on distance between club and ball, can be improved with more complex collision detection if needed
 	
-
 	if (clubController.swingState == SwingState::FORWARD){
 
 		glm::vec3 clubFacePos = club.transform.GetModel() * glm::vec4(-24, -26.5, 0, 1); // Approximate position of the club face in model space
-		glm::vec3 ballPos = ball.transform.GetModel() * glm::vec4(0,0,0,1);
-
-		std::cout << clubFacePos.y << " = club pos" << std::endl;
-
+		 
 		
-		float dist = glm::distance(clubFacePos, ballPos);
+		float dist = glm::distance(clubFacePos, GetBallPos());
 
 		
 	if (dist < 1.0f) { // If the club is close enough to the ball, we consider it a hit
 
-		std::cout << "Hit Detected! Distance: " << dist << std::endl;
+		
 
 		glm::vec3 launchDist = BallLaunch(clubController); // Call the function to launch the ball
 
@@ -322,7 +340,7 @@ vec3 MainGame::BallLaunch(Club& club) {
 
 	float power = (club.forwardSpeed * (club.pulledBackX / club.max_backSwing_rot_x) * 13); //POWER_SCALE;
 
-	std::cout << "power level:" << " + " << power << std::endl;
+	
 
 	ballLaunched = true;
 

@@ -24,6 +24,7 @@ void Ball::Update(Transform& transform, float deltaTime)
 			velocity.y = 0.0f;
 
 		// Rolling friction
+		
 		velocity.x *= drag;
 		velocity.z *= drag;
 
@@ -37,7 +38,7 @@ void Ball::Update(Transform& transform, float deltaTime)
 
 	transform.SetPos(pos); //update ball position
 
-	std::cout << "Ball pos: " << pos.x << ", " << pos.y << ", " << pos.z << std::endl;
+	
 }
 
 bool Ball::isStopped() {

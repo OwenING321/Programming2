@@ -45,11 +45,14 @@ private:
 	void UpdateCamera();
 	void ResetGame();
 	void NextHit();
+	vec3 RealignClub();
 
 	void linkBumpMapping(const GameObject& obj);
 	void linkADS(const GameObject& obj);
 	void KeyInput();
 
+	vec3 GetBallPos() { return ball.transform.GetModel() * vec4(0, 0, 0, 1); }
+	vec3 GetClubPos() { return club.transform.GetModel() * vec4(0, 0, 0, 1); }
 
 	Display _gameDisplay;
 	GameState _gameState;
@@ -86,6 +89,7 @@ private:
 	Shader* adsIronShader;
 
 	Texture* texture;
+	Texture* golfBallTexture;
 	Texture* bumpTexture;
 	Texture* bumpMapping;
 
