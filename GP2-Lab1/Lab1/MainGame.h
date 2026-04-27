@@ -107,7 +107,7 @@ private:
 
 	float counter = 0.0f;
 	bool ballCam = true;
-
+	bool previousCKeyState = false;
 	glm::vec3 camPos = glm::vec3(0, 2, -20);
 };
  

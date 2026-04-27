@@ -205,6 +205,40 @@ void MainGame::objTransform() { //Set initial object positions
 	ball.transform.SetScale(glm::vec3(0.07, 0.07, 0.07));
 }
 
+void MainGame::Update()
+{
+
+	clubController.cameraAngle = clubController.rotation; // Set club camera angle to match club rotation
+	clubController.Update(club.transform, GetBallPos()); //Conect Club class to club transform
+
+	if (!ballLaunched) {
+		ClubCam();
+
+		if (clubController.swingState == SwingState::IDLE) {
+
+			glm::vec3 ballGluedPos = club.transform.GetModel() * glm::vec4(-24, -26.5, 0, 1); //glued to club face
+			ballGluedPos.y = -6; // Keep ball at correct height above ground
+			ball.transform.SetPos(ballGluedPos); // Set ball position to be glued to club before launch
+			ballController.velocity = glm::vec3(0.0f);
+		}
+
+	}
+
+
+
+	ballController.Update(ball.transform, 0.01f); //Connect Ball class to ball transform
+
+	if (ballLaunched && ballCam) {
+
+		BallCam();
+	}
+
+	KeyInput();
+	DetectBallHit();
+	counter = counter + 0.01f;
+
+
+}
 
 
 void MainGame::KeyInput() {
@@ -231,18 +265,19 @@ void MainGame::KeyInput() {
 		
 		
 	}
+	bool cKeyDown = state[SDL_SCANCODE_C];
 
-	if ((state[SDL_SCANCODE_C])) {
+	if ((cKeyDown && !previousCKeyState)) {
 
-		if (ballCam) {
-			ballCam = false;
-		}
-		else if (!ballCam) {
-			ballCam = true;
-		}
+		ballCam = !ballCam; // Toggle ball camera mode o
 		
-
+		if (!ballCam) {
+			ClubCam(); // Switch back to club camera when exiting ball camera mode
+		}
+	
 	}
+
+	previousCKeyState = cKeyDown; // Update the button pressed state
 
 	if (state[SDL_SCANCODE_D]) {
 
@@ -299,40 +334,7 @@ vec3 MainGame::RealignClub() {
 			{
 				currentShader = 0;
 			}*/
-void MainGame::Update()
-{
 
-	clubController.cameraAngle = clubController.rotation; // Set club camera angle to match club rotation
-	clubController.Update(club.transform, GetBallPos()); //Conect Club class to club transform
-
-	if (!ballLaunched) {
-		ClubCam();
-
-		if (clubController.swingState == SwingState::IDLE) {
-
-			glm::vec3 ballGluedPos = club.transform.GetModel() * glm::vec4(-24, -26.5, 0, 1); //glued to club face
-			ballGluedPos.y = -6; // Keep ball at correct height above ground
-			ball.transform.SetPos(ballGluedPos); // Set ball position to be glued to club before launch
-			ballController.velocity = glm::vec3(0.0f);
-		}
-		
-	}
-
-
-
-	ballController.Update(ball.transform, 0.01f); //Connect Ball class to ball transform
-
-	if (ballLaunched && ballCam) {
-
-		BallCam();
-	}
-	
-	KeyInput();
-	DetectBallHit();
-	counter = counter + 0.01f;
-
-
-}
 
 void MainGame::ClubCam() {
 
@@ -393,7 +395,6 @@ void MainGame::DetectBallHit() {
 
 	}
 
-	
 }
 
 }
@@ -402,12 +403,13 @@ vec3 MainGame::BallLaunch(Club& club) {
 
 	
 	
-	float angle = glm::radians(club.loftAngle); // Get the current x rotation of the club, which represents how far back it was swung
+	float loft = glm::radians(club.loftAngle); // Get the current x rotation of the club, which represents how far back it was swung
+	float facing = club.rotation;
 
 	glm::vec3 dir;
-	dir.x = glm::radians(((float)rand() / RAND_MAX) * (40.0f - 30.0f));
-	dir.y = sin(angle);
-	dir.z = cos(angle);
+	dir.x = sin(facing);
+	dir.y = sin(loft);
+	dir.z = cos(facing);
 
 	dir = normalize(dir); // Normalize the direction vector
 
