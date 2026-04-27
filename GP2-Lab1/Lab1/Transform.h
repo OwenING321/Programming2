@@ -24,7 +24,7 @@ public:
 		glm::mat4 rotX = glm::rotate(rot.x, glm::vec3(1.0, 0.0, 0.0));
 		glm::mat4 rotY = glm::rotate(rot.y, glm::vec3(0.0, 1.0, 0.0));
 		glm::mat4 rotZ = glm::rotate(rot.z, glm::vec3(0.0, 0.0, 1.0));
-		glm::mat4 rotMat = rotX * rotY * rotZ;
+		glm::mat4 rotMat = rotY * rotX * rotZ;
 
 		return posMat * rotMat * scaleMat;
 	}

@@ -33,6 +33,8 @@ public:
 	float pulledBackX = 0.0f; // used to store the x rotation back swing so that it can be mirrored for the forward swing
 	float loftAngle = 30.0f;
 
+	float cameraAngle = 0.0f; // Angle for camera rotation around the ball
+
 private:
 
 	

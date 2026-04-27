@@ -302,21 +302,62 @@ vec3 MainGame::RealignClub() {
 void MainGame::Update()
 {
 
-	
+	clubController.cameraAngle = clubController.rotation; // Set club camera angle to match club rotation
 	clubController.Update(club.transform, GetBallPos()); //Conect Club class to club transform
+
+	if (!ballLaunched) {
+		ClubCam();
+
+		if (clubController.swingState == SwingState::IDLE) {
+
+			glm::vec3 ballGluedPos = club.transform.GetModel() * glm::vec4(-24, -26.5, 0, 1); //glued to club face
+			ballGluedPos.y = -6; // Keep ball at correct height above ground
+			ball.transform.SetPos(ballGluedPos); // Set ball position to be glued to club before launch
+			ballController.velocity = glm::vec3(0.0f);
+		}
+		
+	}
+
+
+
 	ballController.Update(ball.transform, 0.01f); //Connect Ball class to ball transform
 
 	if (ballLaunched && ballCam) {
 
-		UpdateCamera();
+		BallCam();
 	}
 	
 	KeyInput();
 	DetectBallHit();
 	counter = counter + 0.01f;
+
+
 }
 
-void MainGame::UpdateCamera() {
+void MainGame::ClubCam() {
+
+	
+	
+	glm::vec3 clubPos = GetClubPos(); // targetPos
+
+	float rotation = clubController.rotation;
+	float camRadius = 20.0f;
+	float camHeight = 2.0f;
+
+	glm::vec3 orbit(sin(rotation) * camRadius, camHeight, cos(rotation) * camRadius);
+	
+	glm::vec3 newCameraPos = clubPos + -orbit; // -orbit to be behind camera
+	
+	myCamera.setPos(newCameraPos); //Camera follows club rotation
+
+	myCamera.lookAt(clubPos); // Make camera look at club
+
+
+
+	
+}
+
+void MainGame::BallCam() {
 
 	
 
@@ -348,7 +389,7 @@ void MainGame::DetectBallHit() {
 		glm::vec3 launchDist = BallLaunch(clubController); // Call the function to launch the ball
 
 		ballController.ApplyImapct(launchDist);
-		//ball apply impulse
+		
 
 	}
 

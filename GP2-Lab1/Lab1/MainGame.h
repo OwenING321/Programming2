@@ -38,10 +38,12 @@ private:
 	void processInput();
 	void initShaders();
 	void initTextures();
+	void ClubCam();
 	void gameLoop();
 	void drawGame();
 	void DrawObjects(const GameObject& obj);
 	void DetectBallHit();
+	void BallCam();
 
 	vec3 BallLaunch(Club& club);
 	

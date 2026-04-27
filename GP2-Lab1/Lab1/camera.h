@@ -40,11 +40,11 @@ public:
 		return projection * glm::lookAt(pos, pos + forward, up);
 	}
 
-
+	glm::vec3 forward;
 private:
 
 	glm::mat4 projection;
-	glm::vec3 forward;
+	
 	glm::vec3 pos;
 	glm::vec3 up;
 
