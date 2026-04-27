@@ -99,6 +99,16 @@ void MainGame::initObjects()
 	club.shader = adsIronShader;
 	club.diffuse = clubDiffuse;
 	club.texture = clubTexture;
+
+	//Tree Object
+
+	treeMesh = new Mesh();
+	treeMesh->loadModel("..\\res\\Tree.obj"); //load model
+
+
+	initTrees(); // Initialize tree positions
+
+
 }
 
 
@@ -154,9 +164,43 @@ void MainGame::initTextures()
 	bumpTexture = new Texture("..\\res\\grass.jpg");
 	clubDiffuse = new Texture("..\\res\\golf_diffuse.jpg");
 	clubTexture = new Texture("..\\res\\golf_Texture.jpg");
+	treeTexture = new Texture("..\\res\\bark.jpg");
 
 	golfBallDiffuse = new Texture("..\\res\\golfBall.jpg");
 	golfBallTexture = new Texture("..\\res\\golfBallTexture.jpg"); //CHANGE
+}
+
+void MainGame::initTrees() {
+
+	int treesPerRow = 50;
+	int numOfRows = 4;
+	float spacing = 30.0f;
+	float fairwayWidth = 100.0f;
+
+	for (int i = 0; i < numOfRows; i++) {
+
+		float xPos = (i == 0) ? -fairwayWidth : fairwayWidth;
+
+		for (int j = 0; j < treesPerRow; j++) {
+
+
+			//CREATE TREE GAMEOBJECT
+
+			// REWORD
+			GameObject t;
+			t.mesh = treeMesh;     // reuse same mesh pointer
+			t.shader = adsShader;
+			t.diffuse = treeTexture;   // reuse same texture pointer
+			t.transform.SetPos(glm::vec3(xPos, -6, i * spacing));
+			t.transform.SetScale(glm::vec3(5.0f));
+
+			trees.push_back(t); // store it
+
+			
+
+			// Store or render the tree object as needed
+		}
+	}
 }
 void MainGame::gameLoop()
 {
@@ -463,6 +507,12 @@ void MainGame::drawGame() //FIX THIS SCRIPT
 	DrawObjects(ground);
 	DrawObjects(ball);
 	DrawObjects(club);
+
+
+	for (GameObject& tree : trees) {
+		DrawObjects(tree);
+	}	
+	
 	
 	
 										//	shaders[currentShader]->Bind();               //saving for later

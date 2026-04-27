@@ -44,6 +44,7 @@ private:
 	void DrawObjects(const GameObject& obj);
 	void DetectBallHit();
 	void BallCam();
+	void initTrees();
 
 	vec3 BallLaunch(Club& club);
 	
@@ -68,6 +69,7 @@ private:
 	GameObject ball;
 	GameObject club;
 	GameObject driver;
+	std::vector<GameObject> trees;
 
 	Club clubController; 
 	Ball ballController;
@@ -76,9 +78,10 @@ private:
 	Texture* groundTexture;
 	Mesh* ballMesh;
 	Texture* ballTexture;
-	Mesh clubMesh;
+	Mesh* clubMesh;
 	Texture* clubTexture;
 	Texture* clubDiffuse;
+	Mesh* treeMesh;
 
 
 
@@ -98,6 +101,8 @@ private:
 	Texture* golfBallDiffuse;
 	Texture* bumpTexture;
 	Texture* bumpMapping;
+	Texture* treeTexture;
+	Texture* treeBumpTexture;
 
 	Mesh* quadMesh;
 
