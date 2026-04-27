@@ -1,7 +1,8 @@
 #include "Club.h"
 #include <iostream>
 
-void Club::Update(Transform& clubTransform)
+
+void Club::Update(Transform& clubTransform, const glm::vec3& ballPos)
 {
         	
 
@@ -16,6 +17,23 @@ void Club::Update(Transform& clubTransform)
 		SwingIdle(clubTransform);
 		break;
 	}
+
+
+	glm::vec3 currentRot = *clubTransform.GetRot();
+	currentRot.y = rotation; // Update club rotation based on user input
+	clubTransform.SetRot(currentRot);
+	
+	
+	float radius = 0.5f; // Assuming the ball has a radius of 0.5 units
+
+	float radians = glm::radians(rotation);
+
+	glm::vec3 clubPos;
+
+	clubPos.x = ballPos.x + cos(radians) * radius; // club's x position based on ball position and rotation
+	clubPos.z = ballPos.z + sin(radians) * radius; // club's z position based on ball position and rotation
+	clubPos.y = ballPos.y; // club's y position is the same as the ball's y position
+
 }
 
 void Club::SwingBack(Transform& clubTransform) {
@@ -81,4 +99,15 @@ void Club::HandleInput(bool spaceDown) {
 }
 
 
+void Club::RotateLeft(float amount) {
+	
+	rotation += amount * deltaTime;
+
+}
+
+void Club::RotateRight(float amount) {
+
+	rotation -= amount * deltaTime;
+
+}
 

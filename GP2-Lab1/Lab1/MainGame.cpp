@@ -60,27 +60,8 @@ void MainGame::initSystems()
 	quadMesh = new Mesh();
 	quadMesh->init(vertices, 6, indices, 6);
 
-	ground.mesh = new Mesh();
-	ground.mesh->loadModel("..\\res\\ground.obj"); //load model
-	ground.shader = bumpShader; //load shader
-	ground.normalMap = bumpMapping; //GET GRASS TEXTURE
-	ground.diffuse = bumpTexture; //GET GRASS BUMP MAPPING
 
-	ball.mesh = new Mesh();
-	ball.mesh->loadModel("..\\res\\golf_ball.obj"); //load model
-	ball.shader = adsBallShader; //load shader
-	ball.diffuse = clubDiffuse; //GET BALL DIFFUSE
-	ball.texture = golfBallTexture; //GET BALL TEXTURE
-	
-
-
-	club.mesh = new Mesh();
-	club.mesh->loadModel("..\\res\\iron.obj"); //load model
-	club.shader = adsIronShader; 
-	club.diffuse = clubDiffuse;
-	club.texture = clubTexture;
-	
-
+	initObjects();
 	
 
 	//camera pos gets overwritten in update
@@ -95,6 +76,30 @@ void MainGame::initSystems()
 
 }
 
+
+void MainGame::initObjects()
+{
+	//GROUND OBJECT
+	ground.mesh = new Mesh();
+	ground.mesh->loadModel("..\\res\\ground.obj"); //load model
+	ground.shader = bumpShader; //load shader
+	ground.normalMap = bumpMapping; //GET GRASS TEXTURE
+	ground.diffuse = bumpTexture; //GET GRASS BUMP MAPPING
+
+	//Ball OBJECT
+	ball.mesh = new Mesh();
+	ball.mesh->loadModel("..\\res\\golf_ball.obj"); //load model
+	ball.shader = adsBallShader; //load shader
+	ball.normalMap = golfBallTexture; //GET BALL DIFFUSE
+	ball.diffuse = golfBallTexture; //GET BALL TEXTURE
+
+	//Club OBJECT
+	club.mesh = new Mesh();
+	club.mesh->loadModel("..\\res\\iron.obj"); //load model
+	club.shader = adsIronShader;
+	club.diffuse = clubDiffuse;
+	club.texture = clubTexture;
+}
 
 
 void MainGame::initShaders()
@@ -146,9 +151,12 @@ void MainGame::initTextures()
 
 	texture = new Texture("..\\res\\bricks.jpg"); //load texture
 	bumpMapping = new Texture("..\\res\\n.jpg");
-	bumpTexture = new Texture("..\\res\\rock.jpg");
+	bumpTexture = new Texture("..\\res\\grass.jpg");
 	clubDiffuse = new Texture("..\\res\\golf_diffuse.jpg");
 	clubTexture = new Texture("..\\res\\golf_Texture.jpg");
+
+	golfBallDiffuse = new Texture("..\\res\\golfBall.jpg");
+	golfBallTexture = new Texture("..\\res\\golfBallTexture.jpg"); //CHANGE
 }
 void MainGame::gameLoop()
 {
@@ -224,6 +232,30 @@ void MainGame::KeyInput() {
 		
 	}
 
+	if ((state[SDL_SCANCODE_C])) {
+
+		if (ballCam) {
+			ballCam = false;
+		}
+		else if (!ballCam) {
+			ballCam = true;
+		}
+		
+
+	}
+
+	if (state[SDL_SCANCODE_D]) {
+
+		clubController.RotateLeft(1.0f);
+	
+	}
+	if (state[SDL_SCANCODE_A]) {
+
+		clubController.RotateRight(1.0f);
+		
+
+	}
+
 }
 
 void MainGame::ResetGame() {
@@ -271,10 +303,10 @@ void MainGame::Update()
 {
 
 	
-	clubController.Update(club.transform); //Conect Club class to club transform
+	clubController.Update(club.transform, GetBallPos()); //Conect Club class to club transform
 	ballController.Update(ball.transform, 0.01f); //Connect Ball class to ball transform
 
-	if (ballLaunched) {
+	if (ballLaunched && ballCam) {
 
 		UpdateCamera();
 	}

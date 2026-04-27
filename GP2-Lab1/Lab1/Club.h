@@ -2,6 +2,7 @@
 #include <SDL\SDL.h>
 #include <GL/glew.h>
 #include "Transform.h"
+#include <glm/detail/type_vec.hpp>
 
 enum class SwingState { BACK, FORWARD, IDLE };
 
@@ -11,7 +12,7 @@ public:
 
 	SwingState swingState = SwingState::IDLE;
 
-	void Update(Transform& clubTransform);
+	void Update(Transform& clubTransform, const glm::vec3& ballPos);
 
 
 	void SwingBack(Transform& clubTransform);
@@ -19,10 +20,12 @@ public:
 	void SwingIdle(Transform& clubTransform);
 	void HandleInput(bool spaceDown);
 
+	void RotateLeft(float amount);
+	void RotateRight(float amount);
 
 	float const GetXRot() { return currentX; }
 	
-
+	float rotation = 0.0f;
 
 	float max_backSwing_rot_x = 2.5f; // Maximum rotation angle for swinging back x 
 	float currentX = 0.0f; // Current rotation angle around x-axis
@@ -33,10 +36,9 @@ public:
 private:
 
 	
-	
+
 	float deltaTime = 0.016f;
 
-	
 
 	float pullBackSpeed = 1.0f; // Speed of swinging back in degrees per second
 	

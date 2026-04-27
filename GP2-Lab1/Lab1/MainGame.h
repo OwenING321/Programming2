@@ -24,14 +24,17 @@ public:
 	~MainGame();
 
 	void objTransform();
-
+	vec3 GetBallPos() { return ball.transform.GetModel() * vec4(0, 0, 0, 1); }
+	vec3 GetClubPos() { return club.transform.GetModel() * vec4(0, 0, 0, 1); }
 
 	void run();
 
 	bool ballLaunched = false;
 private:
 
+
 	void initSystems();
+	void initObjects();
 	void processInput();
 	void initShaders();
 	void initTextures();
@@ -41,6 +44,7 @@ private:
 	void DetectBallHit();
 
 	vec3 BallLaunch(Club& club);
+	
 	void Update();
 	void UpdateCamera();
 	void ResetGame();
@@ -51,8 +55,7 @@ private:
 	void linkADS(const GameObject& obj);
 	void KeyInput();
 
-	vec3 GetBallPos() { return ball.transform.GetModel() * vec4(0, 0, 0, 1); }
-	vec3 GetClubPos() { return club.transform.GetModel() * vec4(0, 0, 0, 1); }
+	
 
 	Display _gameDisplay;
 	GameState _gameState;
@@ -90,6 +93,7 @@ private:
 
 	Texture* texture;
 	Texture* golfBallTexture;
+	Texture* golfBallDiffuse;
 	Texture* bumpTexture;
 	Texture* bumpMapping;
 
@@ -100,7 +104,7 @@ private:
 	
 
 	float counter = 0.0f;
-
+	bool ballCam = true;
 
 	glm::vec3 camPos = glm::vec3(0, 2, -20);
 };
