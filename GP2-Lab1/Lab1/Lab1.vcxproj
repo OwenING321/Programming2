@@ -106,8 +106,14 @@
     <None Include="..\res\adsBall.vert" />
     <None Include="..\res\adsClub.frag" />
     <None Include="..\res\adsClub.vert" />
+    <None Include="..\res\adsFlag.frag" />
+    <None Include="..\res\adsFlag.vert" />
+    <None Include="..\res\adsGreen.frag" />
+    <None Include="..\res\adsGreen.vert" />
     <None Include="..\res\adsGround.frag" />
     <None Include="..\res\adsGround.vert" />
+    <None Include="..\res\adsTree.frag" />
+    <None Include="..\res\adsTree.vert" />
     <None Include="..\res\fog.vert" />
     <None Include="..\res\shader.frag" />
     <None Include="..\res\shader.vert" />

@@ -15,7 +15,7 @@ void main(){
 
 //ADS
 
- float ambientStrength = 1;
+ float ambientStrength = 0.6;
 
  vec3 ambient = ambientStrength * lightColour;
 
@@ -29,7 +29,7 @@ vec3 diff = diffuselighting * lightColour;
 
 vec3 texColour = texture(diffuseTexture, TexCoord).rgb;
 
-vec3 adsResult = (diff * ambient) * texColour;
+vec3 adsResult = (diff + ambient) * texColour;
 
 
 
@@ -39,13 +39,13 @@ vec3 adsResult = (diff * ambient) * texColour;
 
 vec3 lowestYColour = vec3(1, 1, 1); //White
 
-vec3 highestYColour = vec3(0,0,1); //Blue
+vec3 highestYColour = vec3(1,0,0); //Blue
 
 float height = FragPos.y;
 
 float shaderBlend = clamp((height - 5) / 20.0, 0.0, 1.0); 
 
-vec3 heightColour = mix(lowestYColour, highestYColour, 1); // blends colours
+vec3 heightColour = mix(lowestYColour, highestYColour, shaderBlend); // blends colours
 
 vec3 finalColour = mix(adsResult, heightColour, shaderBlend); // include adsShader
 

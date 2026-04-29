@@ -69,7 +69,11 @@ private:
 	GameObject ball;
 	GameObject club;
 	GameObject driver;
-	std::vector<GameObject> trees;
+	GameObject golfGreen;
+	GameObject flag;
+
+	std::vector<GameObject> tree_Bark;
+	std::vector<GameObject> tree_Leaves;
 
 	Club clubController; 
 	Ball ballController;
@@ -81,7 +85,9 @@ private:
 	Mesh* clubMesh;
 	Texture* clubTexture;
 	Texture* clubDiffuse;
-	Mesh* treeMesh;
+	Mesh* treeBarkMesh;
+	Mesh* treeLeafMesh;
+	
 
 
 
@@ -95,13 +101,18 @@ private:
 	Shader* adsGroundShader;
 	Shader* adsBallShader;
 	Shader* adsIronShader;
+	Shader* adsTreeShader;
+	Shader* adsGolfGreenShader;
+	Shader* adsFlagShader;
+
 
 	Texture* texture;
 	Texture* golfBallTexture;
 	Texture* golfBallDiffuse;
 	Texture* bumpTexture;
 	Texture* bumpMapping;
-	Texture* treeTexture;
+	Texture* barkTexture;
+	Texture* leafTexture;
 	Texture* treeBumpTexture;
 
 	Mesh* quadMesh;
@@ -113,6 +124,6 @@ private:
 	float counter = 0.0f;
 	bool ballCam = true;
 	bool previousCKeyState = false;
-	glm::vec3 camPos = glm::vec3(0, 2, -20);
+	glm::vec3 camPos = glm::vec3(0, 8, -20);
 };
  

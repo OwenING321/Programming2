@@ -13,7 +13,9 @@ out vec4 FragColour;
 
 void main(){
 
- float ambientStrength = 0.3;
+//ADS
+
+ float ambientStrength = 0.8;
 
  vec3 ambient = ambientStrength * lightColour;
 
@@ -27,10 +29,8 @@ vec3 diff = diffuselighting * lightColour;
 
 vec3 texColour = texture(diffuseTexture, TexCoord).rgb;
 
-vec3 result = (diff * ambient) * texColour;
+vec3 adsResult = (diff + ambient) * texColour;
 
-FragColour = vec4(result, 1.0);
-
-
+FragColour = vec4(adsResult, 1.0);
 
 }

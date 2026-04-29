@@ -139,6 +139,24 @@
     <None Include="..\res\Ground.obj">
       <Filter>Resource Files</Filter>
     </None>
+    <None Include="..\res\adsTree.frag">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="..\res\adsTree.vert">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="..\res\adsGreen.frag">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="..\res\adsGreen.vert">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="..\res\adsFlag.frag">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="..\res\adsFlag.vert">
+      <Filter>Resource Files</Filter>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <Text Include="..\res\fog.frag">

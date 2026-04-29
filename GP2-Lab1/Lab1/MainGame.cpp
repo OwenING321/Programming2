@@ -66,7 +66,7 @@ void MainGame::initSystems()
 
 	//camera pos gets overwritten in update
 
-	myCamera.initCamera(glm::vec3(0, 2, -20), 70.0f, (float)_gameDisplay.getWidth() / _gameDisplay.getHeight(), 0.01f, 1000.0f);
+	myCamera.initCamera(glm::vec3(0, 2, -20), 70.0f, (float)_gameDisplay.getWidth() / _gameDisplay.getHeight(), 0.1f, 1000.0f);
 
 
 
@@ -82,9 +82,9 @@ void MainGame::initObjects()
 	//GROUND OBJECT
 	ground.mesh = new Mesh();
 	ground.mesh->loadModel("..\\res\\ground.obj"); //load model
-	ground.shader = bumpShader; //load shader
-	ground.normalMap = bumpMapping; //GET GRASS TEXTURE
-	ground.diffuse = bumpTexture; //GET GRASS BUMP MAPPING
+	ground.shader = adsGroundShader; //load shader
+	ground.normalMap = bumpMapping; 
+	ground.diffuse = bumpTexture; 
 
 	//Ball OBJECT
 	ball.mesh = new Mesh();
@@ -100,10 +100,29 @@ void MainGame::initObjects()
 	club.diffuse = clubDiffuse;
 	club.texture = clubTexture;
 
+	//Green OBJECT
+
+	golfGreen.mesh = new Mesh();
+	golfGreen.mesh->loadModel("..\\res\\greenGround.obj"); //load model
+	golfGreen.shader = adsGolfGreenShader;
+	golfGreen.normalMap = bumpMapping; 
+	golfGreen.diffuse = bumpTexture;
+
+	//Flag OBJECT
+	
+	flag.mesh = new Mesh();
+	flag.mesh->loadModel("..\\res\\Flag.obj");
+	flag.shader = adsFlagShader;
+	flag.diffuse = clubDiffuse;
+	
+
 	//Tree Object
 
-	treeMesh = new Mesh();
-	treeMesh->loadModel("..\\res\\Tree.obj"); //load model
+	treeBarkMesh = new Mesh();
+	treeBarkMesh->loadModel("..\\res\\Tree_Bark.obj"); //load inital model once
+
+	treeLeafMesh = new Mesh();
+	treeLeafMesh->loadModel("..\\res\\Tree_Leaves.obj"); //load inital model once
 
 
 	initTrees(); // Initialize tree positions
@@ -143,6 +162,14 @@ void MainGame::initShaders()
 	adsIronShader = new Shader();
 	adsIronShader->init("..\\res\\adsClub.vert", "..\\res\\adsClub.frag");
 
+	adsTreeShader = new Shader();
+	adsTreeShader->init("..\\res\\adsTree.vert", "..\\res\\adsTree.frag");
+
+	adsGolfGreenShader = new Shader();
+	adsGolfGreenShader->init("..\\res\\adsGreen.vert", "..\\res\\adsGreen.frag");
+
+	adsFlagShader = new Shader();
+	adsFlagShader->init("..\\res\\adsFlag.vert", "..\\res\\adsFlag.frag");
 
 
 	shaders.push_back(adsShader);
@@ -153,6 +180,9 @@ void MainGame::initShaders()
 	shaders.push_back(adsBallShader);
 	shaders.push_back(adsGroundShader);
 	shaders.push_back(adsIronShader);
+	shaders.push_back(adsTreeShader);
+	shaders.push_back(adsGolfGreenShader);
+	shaders.push_back(adsFlagShader);
 
 }
 
@@ -164,7 +194,8 @@ void MainGame::initTextures()
 	bumpTexture = new Texture("..\\res\\grass.jpg");
 	clubDiffuse = new Texture("..\\res\\golf_diffuse.jpg");
 	clubTexture = new Texture("..\\res\\golf_Texture.jpg");
-	treeTexture = new Texture("..\\res\\bark.jpg");
+	barkTexture = new Texture("..\\res\\bark.jpg");
+	leafTexture = new Texture("..\\res\\Leaf_Text.jpg");
 
 	golfBallDiffuse = new Texture("..\\res\\golfBall.jpg");
 	golfBallTexture = new Texture("..\\res\\golfBallTexture.jpg"); //CHANGE
@@ -174,28 +205,63 @@ void MainGame::initTrees() {
 
 	int treesPerRow = 50;
 	int numOfRows = 4;
-	float spacing = 30.0f;
-	float fairwayWidth = 100.0f;
+	float spacing = 25.0f;
+	float fairwayWidth = 50.0f;
 
 	for (int i = 0; i < numOfRows; i++) {
 
-		float xPos = (i == 0) ? -fairwayWidth : fairwayWidth;
+		float xPos;
+
+		//each i value is a seperate row
+
+		if (i == 0) {
+			xPos = -fairwayWidth; 
+		}
+		 if (i == 1) {
+			 xPos = -fairwayWidth + spacing - ROW_OFFSET2;
+		}
+
+		if (i == 2) {
+			xPos = fairwayWidth;
+		}
+
+		if (i == 3) {
+			xPos = fairwayWidth + spacing + ROW_OFFSET;
+
+		}
+
+
 
 		for (int j = 0; j < treesPerRow; j++) {
 
+			float treeZpos = (j - treesPerRow / 2) * spacing; // Center trees around the middle of the row (fairway
+			float treeXpos = (i - numOfRows / 2)  * spacing; // Space rows apart in the z direction
+			
+			GameObject treeBarks; //plural cause there are many of them
 
-			//CREATE TREE GAMEOBJECT
+			treeBarks.mesh = treeBarkMesh;     // reuse same mesh pointer
+			treeBarks.shader = adsBallShader;
+			treeBarks.diffuse = barkTexture; // reuse same texture pointer
+			treeBarks.texture = barkTexture;   // reuse same texture pointer
 
-			// REWORD
-			GameObject t;
-			t.mesh = treeMesh;     // reuse same mesh pointer
-			t.shader = adsShader;
-			t.diffuse = treeTexture;   // reuse same texture pointer
-			t.transform.SetPos(glm::vec3(xPos, -6, i * spacing));
-			t.transform.SetScale(glm::vec3(5.0f));
+			glm::vec3 treePos = glm::vec3(xPos + treeXpos, GROUND, -treeZpos);
 
-			trees.push_back(t); // store it
+			treeBarks.transform.SetPos(treePos);
+			treeBarks.transform.SetScale(glm::vec3(5.0f));
 
+			tree_Bark.push_back(treeBarks); // store it
+
+			GameObject treeLeaves;
+
+			treeLeaves.mesh = treeLeafMesh;   // reuse same mesh pointer
+			treeLeaves.shader = adsTreeShader;
+			treeLeaves.diffuse = leafTexture; // reuse same texture pointer
+			treeLeaves.texture = leafTexture;   // reuse same texture pointer
+
+			treeLeaves.transform.SetPos(glm::vec3(treePos.x, treePos.y, treePos.z - LEAF_OFFSET));
+			treeLeaves.transform.SetScale(glm::vec3(5.0f));
+
+			tree_Leaves.push_back(treeLeaves); // store it
 			
 
 			// Store or render the tree object as needed
@@ -238,7 +304,7 @@ void MainGame::objTransform() { //Set initial object positions
 
 	//Set club transform
 
-	club.transform.SetPos(glm::vec3(3 ,0, 0.0));
+	club.transform.SetPos(glm::vec3(0 ,0, -500));
 	club.transform.SetRot(glm::vec3(0 ,0, 0));
 	club.transform.SetScale(glm::vec3(0.2, 0.2, 0.2));
 
@@ -247,6 +313,16 @@ void MainGame::objTransform() { //Set initial object positions
 
 	ball.transform.SetPos(glm::vec3(-2, -6, 0.0));	
 	ball.transform.SetScale(glm::vec3(0.07, 0.07, 0.07));
+
+	//Set green transform
+
+	golfGreen.transform.SetPos(glm::vec3(-25, -6, 350));
+	golfGreen.transform.SetScale(glm::vec3(0.4, 0, 0.3));
+
+	//Set Flag Position
+
+	flag.transform.SetPos(glm::vec3(0, 0, 350));
+	flag.transform.SetScale(glm::vec3(0.5, 0.5, 0.5));
 }
 
 void MainGame::Update()
@@ -407,10 +483,10 @@ void MainGame::BallCam() {
 
 	
 
-	glm::vec3 newCamPos = GetBallPos() * BALL_CAM_OFFSET_MULTIPLYER + camPos; //
+	glm::vec3 newCamPos = GetBallPos() + BALL_CAM_OFFSET_MULTIPLYER + camPos; //
 
 
-	myCamera.setForward(glm::vec3(0,0,1)); // Make camera look at ball
+	//myCamera.setForward(glm::vec3(0,0,1)); // Make camera look at ball
 
 	myCamera.lookAt(GetBallPos()); // Make camera look at ball
 	myCamera.setPos(newCamPos); // Set camera position based on ball position with an offset
@@ -497,33 +573,35 @@ void MainGame::linkADS(const GameObject& obj) {
 	obj.shader->setMat4("model", obj.transform.GetModel());
 }
 
-void MainGame::drawGame() //FIX THIS SCRIPT
+void MainGame::drawGame() 
 {
 	
-	_gameDisplay.clearDisplay(0.2f, 0.4f, 0.9f, 1.0f);
+  _gameDisplay.clearDisplay(0.2f, 0.4f, 0.9f, 1.0f);
 
 
-	//glDrawArrays(GL_TRIANGLES, 0, 6);
+	
 	DrawObjects(ground);
+	DrawObjects(golfGreen);
+
+	for (GameObject& treeBark : tree_Bark) {
+		DrawObjects(treeBark);
+	}
+	for (GameObject& treeLeaves : tree_Leaves) {
+		DrawObjects(treeLeaves);
+	}
+
 	DrawObjects(ball);
 	DrawObjects(club);
+	DrawObjects(flag);
 
 
-	for (GameObject& tree : trees) {
-		DrawObjects(tree);
-	}	
-	
+
 	
 	
 										//	shaders[currentShader]->Bind();               //saving for later
 										//	shaders[currentShader]->Update(transform, myCamera); //saving for later (Maybe golf club shader switch)
 
-	//linkBumpMapping();
-	
-	
 
-	//texture->Bind(0);
-	//quadMesh->draw();
 
 
 	_gameDisplay.swapBuffer();
@@ -536,13 +614,10 @@ void MainGame::DrawObjects(const GameObject& obj) {
 	obj.shader->Bind();
 	obj.shader->Update(obj.transform, myCamera);
 	
-	if (obj.shader == adsBallShader) {
+	if (obj.shader == adsBallShader || obj.shader == adsIronShader || obj.shader == adsTreeShader || obj.shader == adsGroundShader || obj.shader == adsGolfGreenShader || obj.shader == adsFlagShader) {
 		linkADS(obj);
 	}
 
-	if (obj.shader == adsIronShader) {
-		linkADS(obj);
-	}
 	if (obj.shader == bumpShader) {
 		linkBumpMapping(obj);
 
