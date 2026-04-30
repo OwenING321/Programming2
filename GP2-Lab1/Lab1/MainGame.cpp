@@ -45,6 +45,7 @@ void MainGame::initSystems()
 	initTextures();
 	initShaders();
 	
+	
 
 	Vertex vertices[] = {
 	Vertex(glm::vec3(-1.0,  1.0, 0), glm::vec2(0.0, 1.0)),
@@ -62,7 +63,7 @@ void MainGame::initSystems()
 
 
 	initObjects();
-	
+
 
 	//camera pos gets overwritten in update
 
@@ -100,21 +101,32 @@ void MainGame::initObjects()
 	club.diffuse = clubDiffuse;
 	club.texture = clubTexture;
 
+
+	//Driver Object
+
+	driver.mesh = new Mesh();
+	driver.mesh->loadModel("..\\res\\driver.obj"); //load model
+	driver.shader = adsIronShader;
+	driver.diffuse = clubDiffuse;
+	driver.texture = clubTexture;
+
 	//Green OBJECT
 
-	golfGreen.mesh = new Mesh();
-	golfGreen.mesh->loadModel("..\\res\\greenGround.obj"); //load model
-	golfGreen.shader = adsGolfGreenShader;
-	golfGreen.normalMap = bumpMapping; 
-	golfGreen.diffuse = bumpTexture;
+	golfGreenMesh = new Mesh();
+	golfGreenMesh->loadModel("..\\res\\greenGround.obj"); //load model
+	
 
 	//Flag OBJECT
 	
-	flag.mesh = new Mesh();
-	flag.mesh->loadModel("..\\res\\Flag.obj");
-	flag.shader = adsFlagShader;
-	flag.diffuse = clubDiffuse;
+	flagMesh = new Mesh();
+	flagMesh->loadModel("..\\res\\Flag.obj");
+
+	//Win Condition
+
+	winConMesh = new Mesh();
+	winConMesh->loadModel("..\\res\\Circle.obj");
 	
+	initGreens();
 
 	//Tree Object
 
@@ -201,11 +213,52 @@ void MainGame::initTextures()
 	golfBallTexture = new Texture("..\\res\\golfBallTexture.jpg"); //CHANGE
 }
 
+void MainGame::initGreens() {
+
+	int numOfGreens = 3;
+	int spacing = 200;
+
+	for (int i = 0; i < numOfGreens; i++) {
+
+		GameObject green;
+		green.mesh = golfGreenMesh;
+		green.shader = adsGolfGreenShader;
+		green.normalMap = bumpMapping;
+		green.diffuse = bumpTexture;
+		green.transform.SetPos(glm::vec3(i * spacing - GREEN_X_OFFSET, GROUND, GREEN_Z_OFFSET));
+		green.transform.SetScale(glm::vec3(0.3f, 0.0f, 0.3f));
+
+		golfGreen.push_back(green);
+
+
+		GameObject flag;
+		flag.mesh = flagMesh;
+		flag.shader = adsFlagShader;
+		flag.diffuse = clubDiffuse;
+		flag.texture = clubTexture;
+		flag.transform.SetPos(glm::vec3(i * spacing - GREEN_X_OFFSET, 0, GREEN_Z_OFFSET));
+		flag.transform.SetScale(glm::vec3(0.5f));
+
+		golfFlag.push_back(flag);
+
+		GameObject winCon;
+		winCon.mesh = winConMesh;
+		winCon.shader = adsFlagShader;
+		winCon.texture = clubTexture;
+		winCon.diffuse = clubDiffuse;
+		winCon.transform.SetPos(glm::vec3(i * spacing - GREEN_X_OFFSET, 0, GREEN_Z_OFFSET));
+		winCon.transform.SetScale(glm::vec3(1.0f, 1.0f, 1.0f));
+
+		winCondition.push_back(winCon);
+	}
+
+
+}
 void MainGame::initTrees() {
 
-	int treesPerRow = 50;
+	int treesPerRow = 30;
 	int numOfRows = 4;
-	float spacing = 25.0f;
+	float spacing = 40.0f;
 	float fairwayWidth = 50.0f;
 
 	for (int i = 0; i < numOfRows; i++) {
@@ -309,34 +362,36 @@ void MainGame::objTransform() { //Set initial object positions
 	club.transform.SetScale(glm::vec3(0.2, 0.2, 0.2));
 
 
+	//Set driver transform	
+
+	driver.transform.SetPos(glm::vec3(0, 0, 0));
+	driver.transform.SetRot(glm::vec3(0, 0, 0));
+	driver.transform.SetScale(glm::vec3(0.2, 0.2, 0.2));
+
+
 	//Set ball transform
 
 	ball.transform.SetPos(glm::vec3(-2, -6, 0.0));	
 	ball.transform.SetScale(glm::vec3(0.07, 0.07, 0.07));
 
-	//Set green transform
 
-	golfGreen.transform.SetPos(glm::vec3(-25, -6, 350));
-	golfGreen.transform.SetScale(glm::vec3(0.4, 0, 0.3));
-
-	//Set Flag Position
-
-	flag.transform.SetPos(glm::vec3(0, 0, 350));
-	flag.transform.SetScale(glm::vec3(0.5, 0.5, 0.5));
 }
 
 void MainGame::Update()
 {
 
 	clubController.cameraAngle = clubController.rotation; // Set club camera angle to match club rotation
-	clubController.Update(club.transform, GetBallPos()); //Conect Club class to club transform
+
+	
+		clubController.Update(GetActiveClub().transform, GetBallPos()); //Conect the specific club to the club controller which gives the ability to swing
+	
 
 	if (!ballLaunched) {
 		ClubCam();
 
 		if (clubController.swingState == SwingState::IDLE) {
 
-			glm::vec3 ballGluedPos = club.transform.GetModel() * glm::vec4(-24, -26.5, 0, 1); //glued to club face
+			glm::vec3 ballGluedPos = GetActiveClub().transform.GetModel() * glm::vec4(-24, -26.5, 0, 1); //glued to club face
 			ballGluedPos.y = -6; // Keep ball at correct height above ground
 			ball.transform.SetPos(ballGluedPos); // Set ball position to be glued to club before launch
 			ballController.velocity = glm::vec3(0.0f);
@@ -385,19 +440,18 @@ void MainGame::KeyInput() {
 		
 		
 	}
-	bool cKeyDown = state[SDL_SCANCODE_C];
-
-	if ((cKeyDown && !previousCKeyState)) {
+	
+	bool cKeydown = state[SDL_SCANCODE_C];
+	if ((cKeydown && !previousCameraState)) {
 
 		ballCam = !ballCam; // Toggle ball camera mode o
 		
 		if (!ballCam) {
 			ClubCam(); // Switch back to club camera when exiting ball camera mode
 		}
-	
-	}
 
-	previousCKeyState = cKeyDown; // Update the button pressed state
+	previousCameraState = cKeydown; // Update the button pressed state
+	}
 
 	if (state[SDL_SCANCODE_D]) {
 
@@ -411,15 +465,32 @@ void MainGame::KeyInput() {
 
 	}
 
+	bool tabKeyDown = state[SDL_SCANCODE_TAB];
+
+	if (tabKeyDown && !previousClubState) {
+		usingDriver = !usingDriver; 
+		
+
+		clubController.SetClubType(usingDriver); // Change Loft based on club type
+
+	}
+	previousClubState = tabKeyDown;
+	
+
+
+
 }
 
 void MainGame::ResetGame() {
 
+	
 
-	ballController.ResetBall(ball.transform);
+	ballController.ResetBall(ball.transform); // Reset ball position and velocity
+
 	ballLaunched = false;
 	myCamera.setPos(camPos);
 	myCamera.setForward(glm::vec3(0, 0, 1)); // Reset camera forward direction
+
 
 }
 
@@ -430,9 +501,6 @@ void MainGame::NextHit() {
 	myCamera.setPos(GetBallPos() + camPos); // reset camera to be on new ball pos
 
 	myCamera.setForward(glm::vec3(0, 0, 1)); // Reset camera forward direction
-
-	std::cout << GetBallPos().x << ", " << GetBallPos().y << ", " << GetBallPos().z << std::endl;
-	std::cout << GetClubPos().x << ", " << GetClubPos().y << ", " << GetClubPos().z << std::endl;
 	
 }
 
@@ -445,7 +513,7 @@ vec3 MainGame::RealignClub() {
 	
 	glm::vec3 setClubPos = GetBallPos() - clubOffSet;
 
-	club.transform.SetPos(setClubPos); // Set club position to be aligned with ball for next hit
+	GetActiveClub().transform.SetPos(setClubPos); // Set club position to be aligned with ball for next hit
 
 	return setClubPos;
 
@@ -498,7 +566,7 @@ void MainGame::DetectBallHit() {
 	
 	if (clubController.swingState == SwingState::FORWARD){
 
-		glm::vec3 clubFacePos = club.transform.GetModel() * glm::vec4(-24, -26.5, 0, 1); // Approximate position of the club face in model space
+		glm::vec3 clubFacePos = GetActiveClub().transform.GetModel() * glm::vec4(-24, -26.5, 0, 1); // Approximate position of the club face in model space
 		 
 		
 		float dist = glm::distance(clubFacePos, GetBallPos());
@@ -519,6 +587,19 @@ void MainGame::DetectBallHit() {
 
 }
 
+void MainGame::DetectGoal() {
+
+	std::cout << "w" << endl;
+	//glm::vec3 winPos = *winCondition[currentHole].transform.GetPos();
+
+	//float dist = distance(GetBallPos(), (winPos));
+
+	//if (dist < GOAL_RADIUS) {
+	//	
+	//}
+
+}
+
 vec3 MainGame::BallLaunch(Club& club) {
 
 	
@@ -533,13 +614,22 @@ vec3 MainGame::BallLaunch(Club& club) {
 
 	dir = normalize(dir); // Normalize the direction vector
 
-	float power = (club.forwardSpeed * (club.pulledBackX / club.max_backSwing_rot_x) * 13); //POWER_SCALE;
+	float power;
 
-	
+	if (usingDriver) {
+
+		 power = (club.forwardSpeed * (club.pulledBackX / club.max_backSwing_rot_x) * DRIVER_POWER); //Driver Power
+
+	}
+	else if (!usingDriver) 
+	{
+		power = (club.forwardSpeed * (club.pulledBackX / club.max_backSwing_rot_x) * IRON_POWER); //Iron Power
+		
+	}
 
 	ballLaunched = true;
-
 	return power * dir;
+	
 }
 
 void MainGame::linkBumpMapping(const GameObject& obj)
@@ -580,8 +670,13 @@ void MainGame::drawGame()
 
 
 	
+
 	DrawObjects(ground);
-	DrawObjects(golfGreen);
+
+	for (GameObject& green : golfGreen) {
+
+		DrawObjects(green);
+	}
 
 	for (GameObject& treeBark : tree_Bark) {
 		DrawObjects(treeBark);
@@ -590,9 +685,20 @@ void MainGame::drawGame()
 		DrawObjects(treeLeaves);
 	}
 
+	for (GameObject& flag : golfFlag) {
+
+		DrawObjects(flag);
+	}
+	
+	for (GameObject& winCon : winCondition) {
+
+		DrawObjects(winCon);
+
+	}
+
 	DrawObjects(ball);
-	DrawObjects(club);
-	DrawObjects(flag);
+	DrawObjects(GetActiveClub()); //draw the active club
+	
 
 
 

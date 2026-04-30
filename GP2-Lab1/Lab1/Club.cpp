@@ -97,4 +97,24 @@ void Club::RotateRight(float amount) {
 	rotation -= amount * deltaTime;
 
 }
+void Club::SetClubType(bool usingDriver){
+
+	if (!usingDriver) {
+		float max_backSwing_rot_x = 2.5f; // Maximum rotation angle for swinging back x 
+		float forwardSpeed = 5.0f; // Speed of swinging forward in degrees per second
+		float pulledBackX = 0.0f; // used to store the x rotation back swing so that it can be mirrored for the forward swing
+		float loftAngle = 30.0f;
+
+	}
+	if (usingDriver) {
+
+		float max_backSwing_rot_x = 4.0f; // Maximum rotation angle for swinging back x 
+		float forwardSpeed = 8.0f; // Speed of swinging forward in degrees per second
+		float pulledBackX = 0.0f; // used to store the x rotation back swing so that it can be mirrored for the forward swing
+		float loftAngle = 15.0f;
+
+	}
+
+
+}
 

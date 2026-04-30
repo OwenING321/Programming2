@@ -48,7 +48,7 @@ bool Ball::isStopped() {
 
 void Ball::ResetBall(Transform& transform) {
 
-		transform.SetPos(glm::vec3(-2,-6,0));
+		transform.SetPos(glm::vec3(-2,-6,-500));
 		velocity = glm::vec3(0.0f);
 
 	

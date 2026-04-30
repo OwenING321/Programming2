@@ -24,8 +24,13 @@ public:
 	~MainGame();
 
 	void objTransform();
+
+	//Helpers
+	GameObject& GetActiveClub() { return usingDriver ? driver : club; }
 	vec3 GetBallPos() { return ball.transform.GetModel() * vec4(0, 0, 0, 1); }
-	vec3 GetClubPos() { return club.transform.GetModel() * vec4(0, 0, 0, 1); }
+	vec3 GetClubPos() { return GetActiveClub().transform.GetModel() * vec4(0, 0, 0, 1); }
+	
+
 
 	void run();
 
@@ -42,9 +47,12 @@ private:
 	void gameLoop();
 	void drawGame();
 	void DrawObjects(const GameObject& obj);
+	void DetectGoal();
+
 	void DetectBallHit();
 	void BallCam();
 	void initTrees();
+	void initGreens();
 
 	vec3 BallLaunch(Club& club);
 	
@@ -69,29 +77,31 @@ private:
 	GameObject ball;
 	GameObject club;
 	GameObject driver;
-	GameObject golfGreen;
-	GameObject flag;
+
+	
 
 	std::vector<GameObject> tree_Bark;
 	std::vector<GameObject> tree_Leaves;
+	std::vector<GameObject> golfGreen;
+	std::vector<GameObject> golfFlag;
+	std::vector<GameObject> winCondition;
 
 	Club clubController; 
 	Ball ballController;
 
 	Mesh* groundMesh;
-	Texture* groundTexture;
 	Mesh* ballMesh;
-	Texture* ballTexture;
 	Mesh* clubMesh;
-	Texture* clubTexture;
-	Texture* clubDiffuse;
 	Mesh* treeBarkMesh;
 	Mesh* treeLeafMesh;
-	
-
-
-
 	Mesh* bumpMesh;
+	Mesh* quadMesh;
+	Mesh* golfGreenMesh;
+	Mesh* flagMesh;
+	Mesh* winConMesh;
+
+	Mesh newMesh;
+
 	Shader* shader; 
 	Shader* rimShader;
 	Shader* fogShader;
@@ -105,7 +115,10 @@ private:
 	Shader* adsGolfGreenShader;
 	Shader* adsFlagShader;
 
-
+	Texture* clubTexture;
+	Texture* clubDiffuse;
+	Texture* ballTexture;
+	Texture* groundTexture;
 	Texture* texture;
 	Texture* golfBallTexture;
 	Texture* golfBallDiffuse;
@@ -115,15 +128,18 @@ private:
 	Texture* leafTexture;
 	Texture* treeBumpTexture;
 
-	Mesh* quadMesh;
 
-	Mesh newMesh;
 	Camera myCamera;
 	
 
 	float counter = 0.0f;
 	bool ballCam = true;
-	bool previousCKeyState = false;
+	bool previousCameraState = false;
+	bool usingDriver = false;
+	bool previousClubState = false;
+	bool forcedResetPos = true;
+	int currentHole = 0;
+
 	glm::vec3 camPos = glm::vec3(0, 8, -20);
 };
  
